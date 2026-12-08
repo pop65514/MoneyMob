@@ -44,7 +44,7 @@
     .container {
       max-width: 900px;
       margin: 0 auto;
-      padding: 20px 16px 40px;
+      padding: 18px 16px 40px;
     }
 
     .hidden { display: none !important; }
@@ -56,24 +56,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 20px;
-    }
-
-    .badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--indigo);
-      background: var(--indigo-soft);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 6px;
-    }
-
-    .badge-offline {
-      color: var(--emerald);
-      background: var(--emerald-soft);
-      margin-left: 4px;
+      margin-bottom: 14px;
     }
 
     h1 {
@@ -96,10 +79,37 @@
       gap: 8px;
     }
 
-    /* Buttons & Inputs */
-    button, input, select {
-      font-family: inherit;
+    /* Main App Tabs */
+    .main-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      padding: 4px;
+      background: #e2e8f0;
+      border-radius: 14px;
+      margin-bottom: 18px;
     }
+
+    .main-tab-btn {
+      padding: 10px 12px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      font-size: 14px;
+      font-weight: 700;
+      color: #475569;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .main-tab-btn.active {
+      background: var(--card);
+      color: var(--indigo);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Buttons & Inputs */
+    button, input, select { font-family: inherit; }
 
     .btn {
       display: inline-flex;
@@ -188,6 +198,16 @@
       margin-bottom: 4px;
     }
 
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--indigo);
+      background: var(--indigo-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
     /* Cards & Grids */
     .card {
       background: var(--card);
@@ -245,6 +265,12 @@
     }
     @media (min-width: 640px) {
       .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .date-picker-row {
+      display: grid;
+      grid-template-columns: 0.85fr 1.25fr 1fr;
+      gap: 8px;
     }
 
     .section-head {
@@ -311,7 +337,7 @@
     .cal-weekdays, .cal-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      gap: 6px;
+      gap: 2px;
     }
 
     .cal-weekdays {
@@ -319,20 +345,20 @@
       font-size: 12px;
       font-weight: 700;
       color: var(--muted);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .cal-cell-empty {
-      min-height: 70px;
-      border-radius: 10px;
+      min-height: 76px;
+      border-radius: 6px;
       background: #f8fafc;
     }
 
     .cal-day {
-      min-height: 70px;
-      padding: 6px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
+      min-height: 76px;
+      padding: 4px 3px;
+      border-radius: 6px;
+      border: 0.5px solid var(--border);
       background: #fff;
       text-align: left;
       display: flex;
@@ -357,15 +383,17 @@
     }
     .cal-day-num { font-size: 12px; font-weight: 700; color: #334155; }
     .cal-day-count {
-      font-size: 10px;
-      padding: 0 5px;
+      font-size: 9px;
+      padding: 0 4px;
       border-radius: 999px;
       background: #f1f5f9;
       color: #475569;
     }
     .cal-stat {
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -589,6 +617,9 @@
       --amber-soft: #451a03;
     }
 
+    body.dark .main-tabs { background: #1f2937; }
+    body.dark .main-tab-btn { color: #94a3b8; }
+    body.dark .main-tab-btn.active { background: #0f172a; color: #818cf8; }
     body.dark .btn:hover { background: #1f2937; }
     body.dark .btn-primary {
       background: #4f46e5;
@@ -643,288 +674,343 @@
   <div class="container">
     <!-- Header -->
     <header class="header">
-      <div>
-        <div>
-          <span class="badge">ขั้นตอนที่ 4 • ครบทุกฟีเจอร์</span>
-          <span class="badge badge-offline">ออฟไลน์ 100% • IndexedDB</span>
-        </div>
-        <h1>MoneyMob</h1>
-      </div>
+      <h1>MoneyMob</h1>
       <div class="header-actions">
         <button id="themeToggleBtn" type="button" class="btn btn-sm">🌙 Dark Mode</button>
         <button id="exportBtn" type="button" class="btn btn-sm">สำรองข้อมูล (.json)</button>
         <button id="importBtn" type="button" class="btn btn-sm">กู้คืนข้อมูล</button>
-        <input id="importFileInput" type="file" accept=".json,application/json" class="hidden" />
-        <button id="sampleBtn" type="button" class="btn btn-sm btn-outline-indigo">+ เติมข้อมูลตัวอย่าง</button>
+        <input id="importFileInput" type="file" class="hidden" />
       </div>
     </header>
 
-    <!-- Summary Cards -->
-    <section class="summary-grid" aria-label="สรุปยอดเงินจริง">
-      <div class="summary-card">
-        <p class="summary-label">รายรับเข้ากระเป๋าจริง</p>
-        <p id="totalIncome" class="summary-val text-emerald">฿0</p>
-      </div>
-      <div class="summary-card">
-        <p class="summary-label">รายจ่ายทั่วไป</p>
-        <p id="totalExpense" class="summary-val text-rose">฿0</p>
-      </div>
-      <div class="summary-card">
-        <p class="summary-label">เงินออม / ลดหย่อน</p>
-        <p id="totalDeduction" class="summary-val text-indigo">฿0</p>
-      </div>
-      <div class="summary-card">
-        <p class="summary-label">คงเหลือสุทธิ</p>
-        <p id="netBalance" class="summary-val text-strong">฿0</p>
-      </div>
-    </section>
+    <!-- Main 2 Tabs -->
+    <nav class="main-tabs" role="tablist" aria-label="เมนูหลัก">
+      <button id="tabTrackerBtn" type="button" role="tab" aria-selected="true" class="main-tab-btn active">
+        รายรับ-รายจ่าย & ภาษี
+      </button>
+      <button id="tabAssetsBtn" type="button" role="tab" aria-selected="false" class="main-tab-btn">
+        สินทรัพย์รวม
+      </button>
+    </nav>
 
-    <!-- Pie Chart Section (Pure Inline SVG - 100% Offline) -->
-    <section class="card" aria-label="กราฟวงกลมสรุปสัดส่วน">
-      <div class="section-head">
-        <div>
-          <h2>กราฟวงกลมสรุปสัดส่วน (%)</h2>
-          <p id="chartSubtitle" class="sub-muted">กดที่ชิ้นส่วนกราฟหรือชื่อหมวดหมู่ เพื่อดู Subtopic หรือคอมเมนต์</p>
+    <!-- TAB 1: Tracker & Tax -->
+    <div id="trackerTabPanel">
+      <!-- Summary Cards -->
+      <section class="summary-grid" aria-label="สรุปยอดเงินจริง">
+        <div class="summary-card">
+          <p class="summary-label">รายรับเข้ากระเป๋าจริง</p>
+          <p id="totalIncome" class="summary-val text-emerald">฿0</p>
         </div>
-        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
-          <div class="pill-toggle">
-            <button id="chartExpenseBtn" type="button" class="pill-btn active-rose">รายจ่าย</button>
-            <button id="chartIncomeBtn" type="button" class="pill-btn">รายรับ</button>
+        <div class="summary-card">
+          <p class="summary-label">รายจ่ายทั่วไป</p>
+          <p id="totalExpense" class="summary-val text-rose">฿0</p>
+        </div>
+        <div class="summary-card">
+          <p class="summary-label">เงินออม / ลดหย่อน</p>
+          <p id="totalDeduction" class="summary-val text-indigo">฿0</p>
+        </div>
+        <div class="summary-card">
+          <p class="summary-label">คงเหลือสุทธิ</p>
+          <p id="netBalance" class="summary-val text-strong">฿0</p>
+        </div>
+      </section>
+
+      <!-- Pie Chart Section -->
+      <section class="card" aria-label="กราฟวงกลมสรุปสัดส่วน">
+        <div class="section-head">
+          <div>
+            <h2>กราฟวงกลมสรุปสัดส่วน (%)</h2>
+            <p id="chartSubtitle" class="sub-muted">กดที่ชิ้นส่วนกราฟหรือชื่อหมวดหมู่ เพื่อดู Subtopic หรือคอมเมนต์</p>
           </div>
-          <select id="chartScopeSelect" aria-label="ช่วงเวลากราฟ" class="select" style="width:auto; padding:6px 10px; font-size:12px;">
-            <option value="month">เฉพาะเดือนในปฏิทิน</option>
-            <option value="all">ทั้งหมดทุกเดือน</option>
-          </select>
-        </div>
-      </div>
-
-      <div id="chartBreadcrumb" class="hidden" style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:14px; font-size:12px;"></div>
-
-      <div id="chartEmptyState" class="hidden" style="text-align:center; padding:36px 16px; border-radius:12px; background:var(--bg); border:1px dashed var(--border-input);">
-        <p style="margin:0; font-size:14px; color:var(--muted);">ยังไม่มีข้อมูลสำหรับแสดงกราฟในช่วงเวลานี้</p>
-      </div>
-
-      <div id="chartContentWrap" class="chart-wrap">
-        <div class="svg-box">
-          <svg id="summaryPieChart" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="กราฟวงกลมสัดส่วน"></svg>
-        </div>
-        <div style="display:flex; flex-direction:column; gap:12px;">
-          <div id="chartLegendList" class="legend-list"></div>
-          <div id="chartCommentsWrap" class="hidden box-soft" style="max-height:220px; overflow-y:auto;">
-            <p id="chartCommentsTitle" style="margin:0 0 8px; font-size:12px; font-weight:700;"></p>
-            <div id="chartCommentsList" style="display:flex; flex-direction:column; gap:8px;"></div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+            <div class="pill-toggle">
+              <button id="chartExpenseBtn" type="button" class="pill-btn active-rose">รายจ่าย</button>
+              <button id="chartIncomeBtn" type="button" class="pill-btn">รายรับ</button>
+            </div>
+            <select id="chartScopeSelect" aria-label="ช่วงเวลากราฟ" class="select" style="width:auto; padding:6px 10px; font-size:12px;">
+              <option value="month">เฉพาะเดือนในปฏิทิน</option>
+              <option value="all">ทั้งหมดทุกเดือน</option>
+            </select>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- Monthly Calendar -->
-    <section class="card" aria-label="ปฏิทินรายเดือน">
-      <div class="section-head">
-        <div>
-          <h2 id="calendarTitle">ปฏิทินรายเดือน</h2>
-          <p class="sub-muted">กดที่วันใดก็ได้เพื่อดู เพิ่ม แก้ไข หรือลบรายการของวันนั้น</p>
+        <div id="chartBreadcrumb" class="hidden" style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:14px; font-size:12px;"></div>
+
+        <div id="chartEmptyState" class="hidden" style="text-align:center; padding:36px 16px; border-radius:12px; background:var(--bg); border:1px dashed var(--border-input);">
+          <p style="margin:0; font-size:14px; color:var(--muted);">ยังไม่มีข้อมูลสำหรับแสดงกราฟในช่วงเวลานี้</p>
         </div>
-        <div style="display:flex; gap:6px;">
-          <button id="prevMonthBtn" type="button" class="btn btn-sm">&larr; ก่อนหน้า</button>
-          <button id="todayMonthBtn" type="button" class="btn btn-sm btn-outline-indigo">เดือนนี้</button>
-          <button id="nextMonthBtn" type="button" class="btn btn-sm">ถัดไป &rarr;</button>
+
+        <div id="chartContentWrap" class="chart-wrap">
+          <div class="svg-box">
+            <svg id="summaryPieChart" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="กราฟวงกลมสัดส่วน"></svg>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div id="chartLegendList" class="legend-list"></div>
+            <div id="chartCommentsWrap" class="hidden box-soft" style="max-height:220px; overflow-y:auto;">
+              <p id="chartCommentsTitle" style="margin:0 0 8px; font-size:12px; font-weight:700;"></p>
+              <div id="chartCommentsList" style="display:flex; flex-direction:column; gap:8px;"></div>
+            </div>
+          </div>
         </div>
-      </div>
+      </section>
 
-      <div class="cal-weekdays">
-        <div class="text-rose">อา.</div>
-        <div>จ.</div>
-        <div>อ.</div>
-        <div>พ.</div>
-        <div>พฤ.</div>
-        <div>ศ.</div>
-        <div class="text-indigo">ส.</div>
-      </div>
-      <div id="calendarGrid" class="cal-grid"></div>
-    </section>
+      <!-- Monthly Calendar -->
+      <section class="card" aria-label="ปฏิทินรายเดือน">
+        <div class="section-head">
+          <div>
+            <h2 id="calendarTitle">ปฏิทินรายเดือน</h2>
+            <p class="sub-muted">กดที่วันใดก็ได้เพื่อดู เพิ่ม แก้ไข หรือลบรายการของวันนั้น</p>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button id="prevMonthBtn" type="button" class="btn btn-sm">&larr; ก่อนหน้า</button>
+            <button id="todayMonthBtn" type="button" class="btn btn-sm btn-outline-indigo">เดือนนี้</button>
+            <button id="nextMonthBtn" type="button" class="btn btn-sm">ถัดไป &rarr;</button>
+          </div>
+        </div>
 
-    <!-- Add / Edit Transaction Form -->
-    <section id="formSection" class="card">
-      <div class="section-head">
-        <h2 id="formHeading">เพิ่มรายการใหม่</h2>
-        <button id="cancelEditBtn" type="button" class="hidden btn btn-sm">ยกเลิกการแก้ไข</button>
-      </div>
+        <div class="cal-weekdays">
+          <div class="text-rose">อา.</div>
+          <div>จ.</div>
+          <div>อ.</div>
+          <div>พ.</div>
+          <div>พฤ.</div>
+          <div>ศ.</div>
+          <div class="text-indigo">ส.</div>
+        </div>
+        <div id="calendarGrid" class="cal-grid"></div>
+      </section>
 
-      <form id="transactionForm" style="display:flex; flex-direction:column; gap:14px;">
-        <div class="segmented" role="group" aria-label="ประเภทรายการ">
-          <button type="button" id="typeExpenseBtn" class="seg-btn active-rose">รายจ่าย</button>
-          <button type="button" id="typeIncomeBtn" class="seg-btn">รายรับ</button>
-          <button type="button" id="typeDeductionBtn" class="seg-btn">ลดหย่อนภาษี</button>
+      <!-- Add / Edit Transaction Form -->
+      <section id="formSection" class="card">
+        <div class="section-head">
+          <h2 id="formHeading">เพิ่มรายการใหม่</h2>
+          <button id="cancelEditBtn" type="button" class="hidden btn btn-sm">ยกเลิกการแก้ไข</button>
+        </div>
+
+        <form id="transactionForm" style="display:flex; flex-direction:column; gap:14px;">
+          <div class="segmented" role="group" aria-label="ประเภทรายการ">
+            <button type="button" id="typeExpenseBtn" class="seg-btn active-rose">รายจ่าย</button>
+            <button type="button" id="typeIncomeBtn" class="seg-btn">รายรับ</button>
+            <button type="button" id="typeDeductionBtn" class="seg-btn">ลดหย่อนภาษี</button>
+          </div>
+
+          <!-- Standard Category & Amount (Expense & Deduction) -->
+          <div id="standardCategoryRow" class="grid-2">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                <label for="categoryInput" class="label" style="margin:0;">หมวดหมู่</label>
+                <button id="toggleAddCatBtn" type="button" class="btn-text-indigo">+ เพิ่มหมวดหมู่</button>
+              </div>
+              <select id="categoryInput" class="select"></select>
+              <div id="addCatBox" class="hidden" style="display:flex; gap:6px; margin-top:8px;">
+                <input id="newCatInput" type="text" placeholder="ชื่อหมวดหมู่ใหม่..." class="input" style="padding:6px 10px; font-size:12px;" />
+                <button id="confirmAddCatBtn" type="button" class="btn btn-sm btn-primary">เพิ่ม</button>
+              </div>
+            </div>
+
+            <div id="standardAmountWrap">
+              <label id="amountLabel" for="amountInput" class="label">จำนวนเงิน (บาท)</label>
+              <input id="amountInput" type="number" min="0" step="any" class="input" />
+            </div>
+          </div>
+
+          <!-- Subtopic Selector (Expense only) -->
+          <div id="subtopicWrap" class="box-soft">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <label for="subtopicInput" class="label-xs" style="margin:0;">หมวดหมู่ย่อย (Subtopic)</label>
+              <button id="toggleAddSubBtn" type="button" class="btn-text-indigo">+ เพิ่ม Subtopic</button>
+            </div>
+            <select id="subtopicInput" class="select"></select>
+            <div id="addSubBox" class="hidden" style="display:flex; gap:6px; margin-top:8px;">
+              <input id="newSubInput" type="text" class="input" style="padding:6px 10px; font-size:12px;" />
+              <button id="confirmAddSubBtn" type="button" class="btn btn-sm btn-primary">เพิ่ม</button>
+            </div>
+          </div>
+
+          <!-- Combined Income Section: 40(2) + 40(6) Bidirectional + WHT -->
+          <div id="incomeCombinedWrap" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
+            <!-- 40(2) Box -->
+            <div id="income402Box" class="box-soft">
+              <p style="margin:0 0 8px; font-size:13px; font-weight:700; color:var(--emerald);">
+                1) เงินได้ 40(2) — ค่าเวร / เงินเดือน / รับทำงานให้
+              </p>
+              <label for="income402Input" class="label-xs">จำนวนเงิน 40(2) ก่อนหักภาษี ณ ที่จ่าย (บาท) — ปล่อยว่างได้ถ้าไม่มี</label>
+              <input id="income402Input" type="number" min="0" step="any" class="input" />
+            </div>
+
+            <!-- 40(6) Box (Bidirectional) -->
+            <div id="income406Fields" class="box-emerald">
+              <p style="margin:0 0 8px; font-size:13px; font-weight:700; color:var(--emerald);">
+                2) เงินได้ 40(6) — ประกอบโรคศิลปะ (กรอกช่องก่อนหัก หรือ หลังหัก รพ. ช่องใดก็ได้)
+              </p>
+              <div class="grid-3">
+                <div>
+                  <label for="gross406Input" class="label-xs">ก่อนหัก รพ. (ใช้คิดภาษี)</label>
+                  <input id="gross406Input" type="number" min="0" step="any" class="input" />
+                </div>
+                <div>
+                  <label for="hospCutInput" class="label-xs">% การหักเข้ารพ.</label>
+                  <input id="hospCutInput" type="number" min="0" max="99.9" step="any" value="20" class="input" />
+                </div>
+                <div>
+                  <label for="afterHosp406Input" class="label-xs">หลังหัก รพ. (ตามสลิป)</label>
+                  <input id="afterHosp406Input" type="number" min="0" step="any" class="input" />
+                </div>
+              </div>
+              <div id="net406Preview" class="hidden"></div>
+            </div>
+
+            <!-- Withholding Tax Box -->
+            <div id="whtFields" class="box-amber">
+              <div class="grid-2" style="align-items:end;">
+                <div>
+                  <label for="whtInput" class="label-xs">ภาษีหัก ณ ที่จ่ายที่ รพ. หักไว้รวม (บาท)</label>
+                  <input id="whtInput" type="number" min="0" step="any" value="0" class="input" />
+                </div>
+                <div>
+                  <span class="label-xs">รวมรายรับเข้ากระเป๋าจริงรอบนี้</span>
+                  <div id="netIncomePreview" class="preview-box">฿0</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label for="datePickerBtn" class="label">วันที่</label>
+              <button
+                id="datePickerBtn"
+                type="button"
+                class="input"
+                style="display:flex; align-items:center; justify-content:space-between; cursor:pointer; text-align:left;"
+              >
+                <span id="datePickerText">-</span>
+                <span aria-hidden="true">📅</span>
+              </button>
+              <input id="dateInput" type="hidden" />
+            </div>
+
+            <div>
+              <label for="noteInput" class="label">คอมเมนต์ / รายละเอียด (ไม่บังคับ)</label>
+              <input id="noteInput" type="text" class="input" />
+            </div>
+          </div>
+
+          <p id="formError" class="hidden text-rose" style="margin:0; font-size:13px; font-weight:600;"></p>
+          <button id="submitBtn" type="submit" class="btn btn-primary btn-full">บันทึกรายการ</button>
+        </form>
+      </section>
+
+      <!-- Tax Summary Card -->
+      <section class="card" aria-label="คำนวณภาษีอัตโนมัติ">
+        <div class="section-head">
+          <div>
+            <h2>สรุปคำนวณภาษีเงินได้บุคคลธรรมดา (อัตโนมัติ)</h2>
+            <p class="sub-muted">คำนวณรวมรายการทั้งหมดในปี <span id="taxYearLabel">2569</span></p>
+          </div>
+          <span class="badge" style="background:var(--amber-soft); color:var(--amber); border:1px solid #fde68a;">
+            ภ.ง.ด. 90 (ประมาณการ)
+          </span>
         </div>
 
         <div class="grid-2">
-          <div>
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-              <label for="categoryInput" class="label" style="margin:0;">หมวดหมู่</label>
-              <button id="toggleAddCatBtn" type="button" class="btn-text-indigo">+ เพิ่มหมวดหมู่</button>
+          <div class="box-soft">
+            <p style="margin:0 0 10px; font-size:13px; font-weight:700;">1. เงินได้พึงประเมิน & หักค่าใช้จ่าย</p>
+            <div class="tax-row">
+              <span style="color:var(--muted);">เงินได้ 40(2) ก่อนหักภาษี:</span>
+              <span id="tax402Gross" style="font-weight:600;">฿0</span>
             </div>
-            <select id="categoryInput" class="select" required></select>
-            <div id="addCatBox" class="hidden" style="display:flex; gap:6px; margin-top:8px;">
-              <input id="newCatInput" type="text" placeholder="ชื่อหมวดหมู่ใหม่..." class="input" style="padding:6px 10px; font-size:12px;" />
-              <button id="confirmAddCatBtn" type="button" class="btn btn-sm btn-primary">เพิ่ม</button>
+            <div class="tax-row text-emerald">
+              <span>หักค่าใช้จ่าย 40(2) (50% สูงสุด 1 แสน):</span>
+              <span id="tax402Expense" style="font-weight:600;">-฿0</span>
+            </div>
+            <hr class="divider" />
+            <div class="tax-row">
+              <span style="color:var(--muted);">เงินได้ 40(6) ก่อนหักเข้ารพ.:</span>
+              <span id="tax406Gross" style="font-weight:600;">฿0</span>
+            </div>
+            <div class="tax-row text-emerald">
+              <span>หักค่าใช้จ่ายเหมา 60% (เหลือคิดภาษี 40%):</span>
+              <span id="tax406Expense" style="font-weight:600;">-฿0</span>
             </div>
           </div>
 
-          <div id="standardAmountWrap">
-            <label id="amountLabel" for="amountInput" class="label">จำนวนเงิน (บาท)</label>
-            <input id="amountInput" type="number" min="1" step="any" placeholder="เช่น 120" class="input" />
-          </div>
-        </div>
-
-        <!-- Subtopic Selector -->
-        <div id="subtopicWrap" class="box-soft">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-            <label for="subtopicInput" class="label-xs" style="margin:0;">หมวดหมู่ย่อย (Subtopic)</label>
-            <button id="toggleAddSubBtn" type="button" class="btn-text-indigo">+ เพิ่ม Subtopic</button>
-          </div>
-          <select id="subtopicInput" class="select"></select>
-          <div id="addSubBox" class="hidden" style="display:flex; gap:6px; margin-top:8px;">
-            <input id="newSubInput" type="text" placeholder="เช่น Tech, Skincare, ของแต่งบ้าน..." class="input" style="padding:6px 10px; font-size:12px;" />
-            <button id="confirmAddSubBtn" type="button" class="btn btn-sm btn-primary">เพิ่ม</button>
-          </div>
-        </div>
-
-        <!-- 40(6) Fields -->
-        <div id="income406Fields" class="hidden box-emerald">
-          <p style="margin:0 0 10px; font-size:12px; font-weight:700; color:#065f46;">
-            รายละเอียดเงินได้ 40(6) — ใช้ยอดก่อนหักคิดภาษี
-          </p>
-          <div class="grid-3">
-            <div>
-              <label for="gross406Input" class="label-xs">เงินได้ก่อนหัก รพ. และภาษี (บาท)</label>
-              <input id="gross406Input" type="number" min="1" step="any" placeholder="เช่น 100000" class="input" />
+          <div class="box-soft">
+            <p style="margin:0 0 10px; font-size:13px; font-weight:700;">2. ค่าลดหย่อน & สรุปยอดภาษี</p>
+            <div class="tax-row">
+              <span style="color:var(--muted);">ค่าลดหย่อนส่วนตัว (อัตโนมัติ):</span>
+              <span class="text-indigo" style="font-weight:600;">-฿60,000</span>
             </div>
-            <div>
-              <label for="hospCutInput" class="label-xs">% การหักเข้ารพ.</label>
-              <input id="hospCutInput" type="number" min="0" max="100" step="any" value="20" class="input" />
+            <div class="tax-row">
+              <span style="color:var(--muted);">ลดหย่อนที่บันทึก (กองทุน/ปกส./ประกัน):</span>
+              <span id="taxUserDeduction" class="text-indigo" style="font-weight:600;">-฿0</span>
             </div>
-            <div>
-              <span class="label-xs">หลังหัก รพ. (ก่อนภาษี)</span>
-              <div id="net406Preview" class="preview-box">฿0</div>
+            <div class="tax-row" style="font-weight:700; color:var(--text-strong);">
+              <span>เงินได้สุทธิ (Net Taxable):</span>
+              <span id="taxNetIncome">฿0</span>
             </div>
-          </div>
-        </div>
-
-        <!-- Withholding Tax -->
-        <div id="whtFields" class="hidden box-amber">
-          <div class="grid-2" style="align-items:end;">
-            <div>
-              <label for="whtInput" class="label-xs">ภาษีหัก ณ ที่จ่ายที่ รพ. หักไว้ (บาท)</label>
-              <input id="whtInput" type="number" min="0" step="any" value="0" placeholder="เช่น 25000" class="input" />
+            <hr class="divider" />
+            <div class="tax-row">
+              <span style="color:var(--muted);">ภาษีที่คำนวณได้ทั้งปี:</span>
+              <span id="taxGrossCalculated" style="font-weight:600;">฿0</span>
             </div>
-            <div>
-              <span class="label-xs">รายรับเข้ากระเป๋าจริง</span>
-              <div id="netIncomePreview" class="preview-box">฿0</div>
+            <div class="tax-row text-amber">
+              <span>หัก ภาษี ณ ที่จ่ายสะสมทั้งปี:</span>
+              <span id="taxWhtTotal" style="font-weight:600;">-฿0</span>
+            </div>
+            <div class="tax-row" style="align-items:center; padding-top:6px; border-top:1px solid var(--border); margin-bottom:0;">
+              <span id="taxFinalLabel" style="font-weight:700;">ภาษีที่ต้องจ่ายเพิ่ม:</span>
+              <span id="taxEstimated" class="text-rose" style="font-size:18px; font-weight:700;">฿0</span>
             </div>
           </div>
         </div>
+      </section>
 
-        <div class="grid-2">
-          <div>
-            <label for="dateInput" class="label">วันที่</label>
-            <input id="dateInput" type="date" class="input" required />
-          </div>
-          <div>
-            <label for="noteInput" class="label">คอมเมนต์ / รายละเอียด (ไม่บังคับ)</label>
-            <input id="noteInput" type="text" placeholder="เช่น หูฟังไร้สาย, กาแฟเย็น, กองทุน RMF" class="input" />
+      <!-- Transaction List -->
+      <section class="card">
+        <div class="section-head">
+          <h2>
+            รายการที่บันทึกไว้ <span id="itemCount" style="font-size:13px; font-weight:400; color:var(--muted);">(0 รายการ)</span>
+          </h2>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <select id="filterType" aria-label="กรองตามประเภท" class="select" style="width:auto; padding:6px 10px; font-size:13px;">
+              <option value="all">ทั้งหมด</option>
+              <option value="expense">เฉพาะรายจ่าย</option>
+              <option value="income">เฉพาะรายรับ</option>
+              <option value="deduction">เฉพาะลดหย่อนภาษี</option>
+            </select>
+            <button id="clearAllBtn" type="button" class="hidden btn-text-danger">ล้างทั้งหมด</button>
           </div>
         </div>
 
-        <p id="formError" class="hidden text-rose" style="margin:0; font-size:13px; font-weight:600;"></p>
-        <button id="submitBtn" type="submit" class="btn btn-primary btn-full">บันทึกรายการ</button>
-      </form>
-    </section>
+        <div id="transactionList" style="display:flex; flex-direction:column; gap:10px;"></div>
+      </section>
+    </div>
 
-    <!-- Tax Summary Card -->
-    <section class="card" aria-label="คำนวณภาษีอัตโนมัติ">
-      <div class="section-head">
-        <div>
-          <h2>สรุปคำนวณภาษีเงินได้บุคคลธรรมดา (อัตโนมัติ)</h2>
-          <p class="sub-muted">คำนวณรวมรายการทั้งหมดในปี <span id="taxYearLabel">2569</span></p>
-        </div>
-        <span class="badge" style="background:var(--amber-soft); color:var(--amber); border:1px solid #fde68a; margin:0;">
-          ภ.ง.ด. 90 (ประมาณการ)
-        </span>
-      </div>
-
-      <div class="grid-2">
-        <div class="box-soft">
-          <p style="margin:0 0 10px; font-size:13px; font-weight:700;">1. เงินได้พึงประเมิน & หักค่าใช้จ่าย</p>
-          <div class="tax-row">
-            <span style="color:var(--muted);">เงินได้ 40(2) ก่อนหักภาษี:</span>
-            <span id="tax402Gross" style="font-weight:600;">฿0</span>
+    <!-- TAB 2: Total Assets Placeholder -->
+    <div id="assetsTabPanel" class="hidden">
+      <section class="card" style="text-align:center; padding:40px 20px;">
+        <span class="badge" style="margin-bottom:12px;">สินทรัพย์รวม (เร็วๆ นี้)</span>
+        <h2 style="font-size:20px; margin-bottom:8px;">ภาพรวมสินทรัพย์ทั้งหมดของคุณ</h2>
+        <p style="margin:0 auto 20px; max-width:460px; font-size:14px; color:var(--muted);">
+          พื้นที่นี้เตรียมไว้สำหรับติดตามสินทรัพย์รวม เช่น เงินสด/เงินฝากธนาคาร, กองทุนรวม, หุ้น, ทองคำ และหนี้สิน — บอกรูปแบบที่อยากได้ในแชทเพื่อสร้างหน้านี้ต่อได้เลยครับ
+        </p>
+        <div class="grid-3" style="max-width:640px; margin:0 auto; text-align:left;">
+          <div class="box-soft">
+            <p class="summary-label">เงินสด & บัญชีธนาคาร</p>
+            <p class="summary-val text-emerald">รอเพิ่มข้อมูล</p>
           </div>
-          <div class="tax-row text-emerald">
-            <span>หักค่าใช้จ่าย 40(2) (50% สูงสุด 1 แสน):</span>
-            <span id="tax402Expense" style="font-weight:600;">-฿0</span>
+          <div class="box-soft">
+            <p class="summary-label">พอร์ตลงทุน & กองทุน</p>
+            <p class="summary-val text-indigo">รอเพิ่มข้อมูล</p>
           </div>
-          <hr class="divider" />
-          <div class="tax-row">
-            <span style="color:var(--muted);">เงินได้ 40(6) ก่อนหักเข้ารพ.:</span>
-            <span id="tax406Gross" style="font-weight:600;">฿0</span>
-          </div>
-          <div class="tax-row text-emerald">
-            <span>หักค่าใช้จ่ายเหมา 60% (เหลือคิดภาษี 40%):</span>
-            <span id="tax406Expense" style="font-weight:600;">-฿0</span>
+          <div class="box-soft">
+            <p class="summary-label">ทรัพย์สินสุทธิรวม</p>
+            <p class="summary-val text-strong">รอเพิ่มข้อมูล</p>
           </div>
         </div>
-
-        <div class="box-soft">
-          <p style="margin:0 0 10px; font-size:13px; font-weight:700;">2. ค่าลดหย่อน & สรุปยอดภาษี</p>
-          <div class="tax-row">
-            <span style="color:var(--muted);">ค่าลดหย่อนส่วนตัว (อัตโนมัติ):</span>
-            <span class="text-indigo" style="font-weight:600;">-฿60,000</span>
-          </div>
-          <div class="tax-row">
-            <span style="color:var(--muted);">ลดหย่อนที่บันทึก (กองทุน/ปกส./ประกัน):</span>
-            <span id="taxUserDeduction" class="text-indigo" style="font-weight:600;">-฿0</span>
-          </div>
-          <div class="tax-row" style="font-weight:700; color:var(--text-strong);">
-            <span>เงินได้สุทธิ (Net Taxable):</span>
-            <span id="taxNetIncome">฿0</span>
-          </div>
-          <hr class="divider" />
-          <div class="tax-row">
-            <span style="color:var(--muted);">ภาษีที่คำนวณได้ทั้งปี:</span>
-            <span id="taxGrossCalculated" style="font-weight:600;">฿0</span>
-          </div>
-          <div class="tax-row text-amber">
-            <span>หัก ภาษี ณ ที่จ่ายสะสมทั้งปี:</span>
-            <span id="taxWhtTotal" style="font-weight:600;">-฿0</span>
-          </div>
-          <div class="tax-row" style="align-items:center; padding-top:6px; border-top:1px solid var(--border); margin-bottom:0;">
-            <span id="taxFinalLabel" style="font-weight:700;">ภาษีที่ต้องจ่ายเพิ่ม:</span>
-            <span id="taxEstimated" class="text-rose" style="font-size:18px; font-weight:700;">฿0</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Transaction List -->
-    <section class="card">
-      <div class="section-head">
-        <h2>
-          รายการที่บันทึกไว้ <span id="itemCount" style="font-size:13px; font-weight:400; color:var(--muted);">(0 รายการ)</span>
-        </h2>
-        <div style="display:flex; align-items:center; gap:8px;">
-          <select id="filterType" aria-label="กรองตามประเภท" class="select" style="width:auto; padding:6px 10px; font-size:13px;">
-            <option value="all">ทั้งหมด</option>
-            <option value="expense">เฉพาะรายจ่าย</option>
-            <option value="income">เฉพาะรายรับ</option>
-            <option value="deduction">เฉพาะลดหย่อนภาษี</option>
-          </select>
-          <button id="clearAllBtn" type="button" class="hidden btn-text-danger">ล้างทั้งหมด</button>
-        </div>
-      </div>
-
-      <div id="transactionList" style="display:flex; flex-direction:column; gap:10px;"></div>
-    </section>
+      </section>
+    </div>
   </div>
 
   <!-- Day Detail Modal -->
@@ -944,6 +1030,36 @@
     </div>
   </div>
 
+  <!-- Date Picker Calendar Modal -->
+  <div id="datePickerModal" class="hidden modal-backdrop" role="dialog" aria-modal="true" aria-label="เลือกวันที่">
+    <div class="modal-card" style="max-width:360px;">
+      <div class="modal-header" style="gap:8px;">
+        <button id="dpPrevMonthBtn" type="button" class="btn btn-sm" aria-label="เดือนก่อนหน้า">&larr;</button>
+        <div style="display:flex; gap:6px; flex:1;">
+          <select id="dpMonthSelect" aria-label="เลือกเดือน" class="select" style="padding:6px 8px; font-size:13px;"></select>
+          <select id="dpYearSelect" aria-label="เลือกปี" class="select" style="padding:6px 8px; font-size:13px; width:92px;"></select>
+        </div>
+        <button id="dpNextMonthBtn" type="button" class="btn btn-sm" aria-label="เดือนถัดไป">&rarr;</button>
+      </div>
+      <div class="modal-body" style="padding:14px;">
+        <div class="cal-weekdays" style="margin-bottom:4px;">
+          <div class="text-rose">อา.</div>
+          <div>จ.</div>
+          <div>อ.</div>
+          <div>พ.</div>
+          <div>พฤ.</div>
+          <div>ศ.</div>
+          <div class="text-indigo">ส.</div>
+        </div>
+        <div id="dpDaysGrid" class="cal-grid" style="gap:4px;"></div>
+      </div>
+      <div class="modal-footer" style="justify-content:space-between;">
+        <button id="dpTodayBtn" type="button" class="btn btn-sm btn-outline-indigo">วันนี้</button>
+        <button id="dpCloseBtn" type="button" class="btn btn-sm">ปิด</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div id="toastMsg" class="hidden toast"></div>
 
@@ -953,8 +1069,7 @@
       'เดินทาง': ['น้ำมัน / ทางด่วน', 'BTS / MRT / ขนส่งสาธารณะ'],
       'ช้อปปิ้ง': ['Tech', 'Clothes', 'Games', 'Furniture', 'Skincare'],
       'บิล / ค่าเช่า': [],
-      'สุขภาพ': [],
-      'อื่นๆ': []
+      'สุขภาพ': []
     };
 
     const STATIC_CATEGORIES = {
@@ -977,6 +1092,7 @@
     let currentType = 'expense';
     let editingId = null;
     let selectedModalDate = null;
+    let lastEdited406Field = 'gross';
     const now = new Date();
     let viewYear = now.getFullYear();
     let viewMonth = now.getMonth();
@@ -989,6 +1105,11 @@
     let chartDrillSubtopic = null;
 
     // DOM Elements
+    const tabTrackerBtn = document.getElementById('tabTrackerBtn');
+    const tabAssetsBtn = document.getElementById('tabAssetsBtn');
+    const trackerTabPanel = document.getElementById('trackerTabPanel');
+    const assetsTabPanel = document.getElementById('assetsTabPanel');
+
     const totalIncomeEl = document.getElementById('totalIncome');
     const totalExpenseEl = document.getElementById('totalExpense');
     const totalDeductionEl = document.getElementById('totalDeduction');
@@ -1026,6 +1147,8 @@
     const typeExpenseBtn = document.getElementById('typeExpenseBtn');
     const typeIncomeBtn = document.getElementById('typeIncomeBtn');
     const typeDeductionBtn = document.getElementById('typeDeductionBtn');
+
+    const standardCategoryRow = document.getElementById('standardCategoryRow');
     const categoryInput = document.getElementById('categoryInput');
     const toggleAddCatBtn = document.getElementById('toggleAddCatBtn');
     const addCatBox = document.getElementById('addCatBox');
@@ -1042,13 +1165,29 @@
     const standardAmountWrap = document.getElementById('standardAmountWrap');
     const amountLabelEl = document.getElementById('amountLabel');
     const amountInput = document.getElementById('amountInput');
+
+    const incomeCombinedWrap = document.getElementById('incomeCombinedWrap');
+    const income402Box = document.getElementById('income402Box');
+    const income402Input = document.getElementById('income402Input');
     const income406Fields = document.getElementById('income406Fields');
     const gross406Input = document.getElementById('gross406Input');
     const hospCutInput = document.getElementById('hospCutInput');
+    const afterHosp406Input = document.getElementById('afterHosp406Input');
     const net406Preview = document.getElementById('net406Preview');
     const whtFields = document.getElementById('whtFields');
     const whtInput = document.getElementById('whtInput');
     const netIncomePreview = document.getElementById('netIncomePreview');
+
+    const datePickerBtn = document.getElementById('datePickerBtn');
+    const datePickerText = document.getElementById('datePickerText');
+    const datePickerModal = document.getElementById('datePickerModal');
+    const dpPrevMonthBtn = document.getElementById('dpPrevMonthBtn');
+    const dpNextMonthBtn = document.getElementById('dpNextMonthBtn');
+    const dpMonthSelect = document.getElementById('dpMonthSelect');
+    const dpYearSelect = document.getElementById('dpYearSelect');
+    const dpDaysGrid = document.getElementById('dpDaysGrid');
+    const dpTodayBtn = document.getElementById('dpTodayBtn');
+    const dpCloseBtn = document.getElementById('dpCloseBtn');
     const dateInput = document.getElementById('dateInput');
     const noteInput = document.getElementById('noteInput');
     const formError = document.getElementById('formError');
@@ -1070,7 +1209,6 @@
     const itemCountEl = document.getElementById('itemCount');
     const filterTypeEl = document.getElementById('filterType');
     const clearAllBtn = document.getElementById('clearAllBtn');
-    const sampleBtn = document.getElementById('sampleBtn');
 
     const dayModal = document.getElementById('dayModal');
     const dayModalTitle = document.getElementById('dayModalTitle');
@@ -1087,12 +1225,10 @@
       toastTimer = setTimeout(() => toastMsgEl.classList.add('hidden'), 2800);
     }
 
+    // IndexedDB Helpers
     function openAppDb() {
       return new Promise((resolve, reject) => {
-        if (!('indexedDB' in window)) {
-          reject(new Error('No IndexedDB'));
-          return;
-        }
+        if (!('indexedDB' in window)) { reject(new Error('No IndexedDB')); return; }
         const req = indexedDB.open('ThaiExpenseTrackerDB', 1);
         req.onupgradeneeded = (e) => {
           const db = e.target.result;
@@ -1113,9 +1249,7 @@
           const req = tx.objectStore('appData').get(key);
           req.onsuccess = () => resolve(req.result ? req.result.value : null);
           req.onerror = () => resolve(null);
-        } catch (e) {
-          resolve(null);
-        }
+        } catch (e) { resolve(null); }
       });
     }
 
@@ -1127,9 +1261,7 @@
           tx.objectStore('appData').put({ key, value });
           tx.oncomplete = () => resolve();
           tx.onerror = () => resolve();
-        } catch (e) {
-          resolve();
-        }
+        } catch (e) { resolve(); }
       });
     }
 
@@ -1137,17 +1269,12 @@
       try {
         const raw = localStorage.getItem(key);
         return raw ? JSON.parse(raw) : fallback;
-      } catch (e) {
-        return fallback;
-      }
+      } catch (e) { return fallback; }
     }
 
     function saveJson(key, data) {
-      if (dbInstance) {
-        idbSet(key, data);
-      } else {
-        try { localStorage.setItem(key, JSON.stringify(data)); } catch (e) {}
-      }
+      if (dbInstance) idbSet(key, data);
+      else { try { localStorage.setItem(key, JSON.stringify(data)); } catch (e) {} }
     }
 
     function formatBaht(num) {
@@ -1167,8 +1294,131 @@
       return div.innerHTML;
     }
 
-    function is406Selected() {
-      return currentType === 'income' && categoryInput.value.includes('40(6)');
+    // Unified Calendar Date Picker Helpers
+    let dpViewYear = now.getFullYear();
+    let dpViewMonth = now.getMonth();
+
+    function initDateSelectors() {
+      const currentYear = new Date().getFullYear();
+      let yearHtml = '';
+      for (let y = currentYear - 5; y <= currentYear + 5; y++) {
+        yearHtml += `<option value="${y}">${y + 543}</option>`;
+      }
+      dpYearSelect.innerHTML = yearHtml;
+      dpMonthSelect.innerHTML = THAI_MONTHS
+        .map((m, idx) => `<option value="${idx}">${m}</option>`)
+        .join('');
+    }
+
+    function syncDateInput() {
+      if (!dateInput.value) {
+        dateInput.value = new Date().toISOString().split('T')[0];
+      }
+      datePickerText.textContent = formatDateThai(dateInput.value);
+    }
+
+    function setSelectedDateIso(iso) {
+      if (!iso || !iso.includes('-')) return;
+      dateInput.value = iso;
+      datePickerText.textContent = formatDateThai(iso);
+      const [y, m] = iso.split('-').map(Number);
+      dpViewYear = y;
+      dpViewMonth = m - 1;
+    }
+
+    function renderDatePickerModal() {
+      if (!Array.from(dpYearSelect.options).some(o => Number(o.value) === dpViewYear)) {
+        const opt = document.createElement('option');
+        opt.value = String(dpViewYear);
+        opt.textContent = String(dpViewYear + 543);
+        dpYearSelect.appendChild(opt);
+      }
+      dpYearSelect.value = String(dpViewYear);
+      dpMonthSelect.value = String(dpViewMonth);
+
+      const firstDay = new Date(dpViewYear, dpViewMonth, 1).getDay();
+      const daysInMonth = new Date(dpViewYear, dpViewMonth + 1, 0).getDate();
+      const todayIso = new Date().toISOString().split('T')[0];
+      const selectedIso = dateInput.value;
+      const monthPrefix = `${dpViewYear}-${String(dpViewMonth + 1).padStart(2, '0')}`;
+
+      let html = '';
+      for (let i = 0; i < firstDay; i++) {
+        html += `<div style="height:36px;"></div>`;
+      }
+      for (let day = 1; day <= daysInMonth; day++) {
+        const iso = `${monthPrefix}-${String(day).padStart(2, '0')}`;
+        const isSelected = iso === selectedIso;
+        const isToday = iso === todayIso;
+        let style = 'height:36px; border-radius:8px; border:1px solid transparent; font-size:13px; font-weight:600; cursor:pointer; background:transparent; color:var(--text-strong);';
+        if (isSelected) {
+          style = 'height:36px; border-radius:8px; border:1px solid var(--indigo); font-size:13px; font-weight:700; cursor:pointer; background:var(--indigo); color:#ffffff;';
+        } else if (isToday) {
+          style = 'height:36px; border-radius:8px; border:1px solid var(--indigo); font-size:13px; font-weight:700; cursor:pointer; background:var(--indigo-soft); color:var(--indigo);';
+        }
+        html += `<button type="button" data-dp-date="${iso}" style="${style}">${day}</button>`;
+      }
+      dpDaysGrid.innerHTML = html;
+    }
+
+    function openDatePickerModal() {
+      const [y, m] = (dateInput.value || new Date().toISOString().split('T')[0]).split('-').map(Number);
+      dpViewYear = y;
+      dpViewMonth = m - 1;
+      renderDatePickerModal();
+      datePickerModal.classList.remove('hidden');
+    }
+
+    // Bidirectional 40(6) Calculations
+    function getHospKeepRatio() {
+      const cut = Math.min(99.9, Math.max(0, parseFloat(hospCutInput.value) || 0));
+      return 1 - cut / 100;
+    }
+
+    function round2(n) {
+      return Math.round(n * 100) / 100;
+    }
+
+    function handleGross406Input() {
+      lastEdited406Field = 'gross';
+      const gross = parseFloat(gross406Input.value);
+      if (isNaN(gross) || gross <= 0) {
+        afterHosp406Input.value = '';
+      } else {
+        afterHosp406Input.value = String(round2(gross * getHospKeepRatio()));
+      }
+      updateNetIncomePreview();
+    }
+
+    function handleAfterHosp406Input() {
+      lastEdited406Field = 'after';
+      const after = parseFloat(afterHosp406Input.value);
+      const keep = getHospKeepRatio();
+      if (isNaN(after) || after <= 0 || keep <= 0) {
+        gross406Input.value = '';
+      } else {
+        gross406Input.value = String(round2(after / keep));
+      }
+      updateNetIncomePreview();
+    }
+
+    function handleHospCutChange() {
+      if (lastEdited406Field === 'after' && afterHosp406Input.value !== '') {
+        handleAfterHosp406Input();
+      } else if (gross406Input.value !== '') {
+        handleGross406Input();
+      } else {
+        updateNetIncomePreview();
+      }
+    }
+
+    function updateNetIncomePreview() {
+      const inc402 = Math.max(0, parseFloat(income402Input.value) || 0);
+      const after406 = Math.max(0, parseFloat(afterHosp406Input.value) || 0);
+      const wht = Math.max(0, parseFloat(whtInput.value) || 0);
+      const totalTakeHome = Math.max(0, inc402 + after406 - wht);
+      net406Preview.textContent = formatBaht(after406);
+      netIncomePreview.textContent = formatBaht(totalTakeHome);
     }
 
     function populateSubtopics() {
@@ -1184,59 +1434,36 @@
       subtopicInput.innerHTML = optionsHtml;
     }
 
-    function updateIncomeFieldsVisibility() {
-      const isIncome = currentType === 'income';
-      const isExpense = currentType === 'expense';
-      const show406 = is406Selected();
-
-      toggleAddCatBtn.classList.toggle('hidden', !isExpense);
-      if (!isExpense) addCatBox.classList.add('hidden');
-
-      income406Fields.classList.toggle('hidden', !show406);
-      standardAmountWrap.classList.toggle('hidden', show406);
-      whtFields.classList.toggle('hidden', !isIncome);
-
-      if (isIncome && !show406) {
-        amountLabelEl.textContent = 'เงินได้ก่อนหักภาษี ณ ที่จ่าย (บาท)';
-        amountInput.placeholder = 'เช่น 250000';
-      } else {
-        amountLabelEl.textContent = 'จำนวนเงิน (บาท)';
-        amountInput.placeholder = 'เช่น 120';
-      }
-
-      populateSubtopics();
-      updateNetIncomePreview();
-    }
-
-    function updateNetIncomePreview() {
-      const wht = Math.max(0, parseFloat(whtInput.value) || 0);
-      let beforeWht = 0;
-      if (is406Selected()) {
-        const gross = parseFloat(gross406Input.value) || 0;
-        const cut = Math.min(100, Math.max(0, parseFloat(hospCutInput.value) || 0));
-        beforeWht = gross * (1 - cut / 100);
-        net406Preview.textContent = formatBaht(beforeWht);
-      } else {
-        beforeWht = parseFloat(amountInput.value) || 0;
-      }
-      const cashInHand = Math.max(0, beforeWht - wht);
-      netIncomePreview.textContent = formatBaht(cashInHand);
-    }
-
     function setTransactionType(type) {
       currentType = type;
       typeExpenseBtn.className = 'seg-btn' + (type === 'expense' ? ' active-rose' : '');
       typeIncomeBtn.className = 'seg-btn' + (type === 'income' ? ' active-emerald' : '');
       typeDeductionBtn.className = 'seg-btn' + (type === 'deduction' ? ' active-indigo' : '');
 
-      const cats = type === 'expense' ? Object.keys(expenseTree) : STATIC_CATEGORIES[type];
-      categoryInput.innerHTML = cats
-        .map(cat => `<option value="${escapeHtml(cat)}">${escapeHtml(cat)}</option>`)
-        .join('');
-      updateIncomeFieldsVisibility();
+      const isIncome = type === 'income';
+      const isExpense = type === 'expense';
+
+      standardCategoryRow.classList.toggle('hidden', isIncome);
+      incomeCombinedWrap.classList.toggle('hidden', !isIncome);
+      toggleAddCatBtn.classList.toggle('hidden', !isExpense);
+      if (!isExpense) addCatBox.classList.add('hidden');
+
+      if (!isIncome) {
+        const cats = isExpense ? Object.keys(expenseTree) : STATIC_CATEGORIES.deduction;
+        categoryInput.innerHTML = cats
+          .map(cat => `<option value="${escapeHtml(cat)}">${escapeHtml(cat)}</option>`)
+          .join('');
+      } else {
+        income402Box.classList.remove('hidden');
+        income406Fields.classList.remove('hidden');
+        whtFields.classList.remove('hidden');
+      }
+
+      populateSubtopics();
+      updateNetIncomePreview();
     }
 
-    // วาดกราฟโดนัท SVG แบบออฟไลน์ 100%
+    // SVG Donut Chart
     function renderSvgDonut(entries, total, colors) {
       const isDark = document.body.classList.contains('dark');
       const cx = 120, cy = 120, outerR = 104, innerR = 58;
@@ -1363,7 +1590,7 @@
         if (chartDrillSubtopic !== null && chartDrillSubtopic !== '__NONE__') {
           bcHtml += `
             <span style="color:#94a3b8;">/</span>
-            <span class="badge" style="margin:0;">${escapeHtml(chartDrillSubtopic)}</span>
+            <span class="badge">${escapeHtml(chartDrillSubtopic)}</span>
           `;
         }
         chartBreadcrumbEl.innerHTML = bcHtml;
@@ -1570,7 +1797,7 @@
               ${t.subtopic ? `<span class="tx-sub">${escapeHtml(t.subtopic)}</span>` : ''}
               <span style="font-size:12px; color:var(--muted);">${formatDateThai(t.date)}</span>
             </div>
-            ${subDetails.length ? `<p style="margin:4px 0 0; font-size:12px; color:#475569;">${subDetails.join(' • ')}</p>` : ''}
+            ${subDetails.length ? `<p style="margin:4px 0 0; font-size:12px; color:var(--muted);">${subDetails.join(' • ')}</p>` : ''}
             ${t.note ? `<p style="margin:4px 0 0; font-size:13px; color:var(--text); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(t.note)}</p>` : ''}
           </div>
           <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
@@ -1613,31 +1840,37 @@
         saveJson(CAT_STORAGE_KEY, expenseTree);
       }
       setTransactionType(item.type);
-      categoryInput.value = item.category;
-      updateIncomeFieldsVisibility();
-      if (item.type === 'expense' && item.subtopic) {
-        if (!expenseTree[item.category].includes(item.subtopic)) {
-          expenseTree[item.category].push(item.subtopic);
-          saveJson(CAT_STORAGE_KEY, expenseTree);
-          populateSubtopics();
-        }
-        subtopicInput.value = item.subtopic;
-      }
 
       if (item.type === 'income') {
-        whtInput.value = item.whtAmount ?? 0;
+        income402Input.value = '';
+        gross406Input.value = '';
+        afterHosp406Input.value = '';
+        whtInput.value = String(item.whtAmount ?? 0);
         if (item.category.includes('40(6)')) {
-          gross406Input.value = item.grossAmount ?? item.amount;
-          hospCutInput.value = item.hospCutPct ?? 0;
+          const grossVal = item.grossAmount ?? item.amount;
+          const cutVal = item.hospCutPct ?? 0;
+          hospCutInput.value = String(cutVal);
+          gross406Input.value = String(grossVal);
+          afterHosp406Input.value = String(round2(grossVal * (1 - cutVal / 100)));
+          lastEdited406Field = 'gross';
         } else {
-          amountInput.value = item.grossAmount ?? item.amount;
+          income402Input.value = String(item.grossAmount ?? item.amount);
         }
         updateNetIncomePreview();
       } else {
-        amountInput.value = item.amount;
+        categoryInput.value = item.category;
+        if (item.type === 'expense') {
+          if (item.subtopic && !expenseTree[item.category].includes(item.subtopic)) {
+            expenseTree[item.category].push(item.subtopic);
+            saveJson(CAT_STORAGE_KEY, expenseTree);
+          }
+          populateSubtopics();
+          subtopicInput.value = item.subtopic || '';
+        }
+        amountInput.value = String(item.amount);
       }
 
-      dateInput.value = item.date;
+      setSelectedDateIso(item.date);
       noteInput.value = item.note || '';
 
       formHeadingEl.textContent = 'แก้ไขรายการที่เลือก';
@@ -1653,7 +1886,9 @@
       submitBtn.textContent = 'บันทึกรายการ';
       cancelEditBtn.classList.add('hidden');
       amountInput.value = '';
+      income402Input.value = '';
       gross406Input.value = '';
+      afterHosp406Input.value = '';
       whtInput.value = '0';
       noteInput.value = '';
       updateNetIncomePreview();
@@ -1684,7 +1919,7 @@
       clearAllBtn.classList.toggle('hidden', transactions.length === 0);
 
       if (filtered.length === 0) {
-        transactionListEl.innerHTML = `<div style="text-align:center; padding:28px 12px; border-radius:12px; background:var(--bg); border:1px dashed var(--border-input); font-size:13px; color:var(--muted);">ยังไม่มีรายการบันทึก ลองเพิ่มรายการด้านบน หรือกด "+ เติมข้อมูลตัวอย่าง"</div>`;
+        transactionListEl.innerHTML = `<div style="text-align:center; padding:28px 12px; border-radius:12px; background:var(--bg); border:1px dashed var(--border-input); font-size:13px; color:var(--muted);">ยังไม่มีรายการบันทึก ลองเพิ่มรายการด้านบนได้เลย</div>`;
       } else {
         transactionListEl.innerHTML = filtered.map(createTransactionRowHtml).join('');
       }
@@ -1692,10 +1927,29 @@
       if (selectedModalDate) openDayModal(selectedModalDate);
     }
 
+    // Main Tabs Switching
+    tabTrackerBtn.addEventListener('click', () => {
+      tabTrackerBtn.classList.add('active');
+      tabAssetsBtn.classList.remove('active');
+      tabTrackerBtn.setAttribute('aria-selected', 'true');
+      tabAssetsBtn.setAttribute('aria-selected', 'false');
+      trackerTabPanel.classList.remove('hidden');
+      assetsTabPanel.classList.add('hidden');
+    });
+
+    tabAssetsBtn.addEventListener('click', () => {
+      tabAssetsBtn.classList.add('active');
+      tabTrackerBtn.classList.remove('active');
+      tabAssetsBtn.setAttribute('aria-selected', 'true');
+      tabTrackerBtn.setAttribute('aria-selected', 'false');
+      assetsTabPanel.classList.remove('hidden');
+      trackerTabPanel.classList.add('hidden');
+    });
+
     // Backup & Restore JSON
     exportBtn.addEventListener('click', () => {
       const backup = {
-        version: 4,
+        version: 5,
         exportedAt: new Date().toISOString(),
         transactions: transactions,
         expenseTree: expenseTree
@@ -1704,7 +1958,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `expense-backup-${new Date().toISOString().split('T')[0]}.json`;
+      a.download = `moneymob-backup-${new Date().toISOString().split('T')[0]}.json`;
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -1782,7 +2036,7 @@
       addSubBox.classList.add('hidden');
     });
 
-    // Pie Chart Events (SVG Slice + Legend + Breadcrumb)
+    // Pie Chart Events
     chartExpenseBtn.addEventListener('click', () => {
       chartMode = 'expense';
       chartDrillCategory = null;
@@ -1828,15 +2082,53 @@
       renderPieChart();
     });
 
-    // Form & Calendar Events
+    // Unified Calendar Date Picker Events
+    datePickerBtn.addEventListener('click', openDatePickerModal);
+    dpCloseBtn.addEventListener('click', () => datePickerModal.classList.add('hidden'));
+    datePickerModal.addEventListener('click', (e) => {
+      if (e.target === datePickerModal) datePickerModal.classList.add('hidden');
+    });
+    dpMonthSelect.addEventListener('change', () => {
+      dpViewMonth = Number(dpMonthSelect.value);
+      renderDatePickerModal();
+    });
+    dpYearSelect.addEventListener('change', () => {
+      dpViewYear = Number(dpYearSelect.value);
+      renderDatePickerModal();
+    });
+    dpPrevMonthBtn.addEventListener('click', () => {
+      dpViewMonth -= 1;
+      if (dpViewMonth < 0) { dpViewMonth = 11; dpViewYear -= 1; }
+      renderDatePickerModal();
+    });
+    dpNextMonthBtn.addEventListener('click', () => {
+      dpViewMonth += 1;
+      if (dpViewMonth > 11) { dpViewMonth = 0; dpViewYear += 1; }
+      renderDatePickerModal();
+    });
+    dpDaysGrid.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-dp-date]');
+      if (!btn) return;
+      setSelectedDateIso(btn.getAttribute('data-dp-date'));
+      datePickerModal.classList.add('hidden');
+    });
+    dpTodayBtn.addEventListener('click', () => {
+      setSelectedDateIso(new Date().toISOString().split('T')[0]);
+      datePickerModal.classList.add('hidden');
+    });
+
+    // Form & Income Bidirectional Events
     typeExpenseBtn.addEventListener('click', () => setTransactionType('expense'));
     typeIncomeBtn.addEventListener('click', () => setTransactionType('income'));
     typeDeductionBtn.addEventListener('click', () => setTransactionType('deduction'));
-    categoryInput.addEventListener('change', updateIncomeFieldsVisibility);
-    amountInput.addEventListener('input', updateNetIncomePreview);
-    gross406Input.addEventListener('input', updateNetIncomePreview);
-    hospCutInput.addEventListener('input', updateNetIncomePreview);
+    categoryInput.addEventListener('change', populateSubtopics);
+
+    income402Input.addEventListener('input', updateNetIncomePreview);
+    gross406Input.addEventListener('input', handleGross406Input);
+    afterHosp406Input.addEventListener('input', handleAfterHosp406Input);
+    hospCutInput.addEventListener('input', handleHospCutChange);
     whtInput.addEventListener('input', updateNetIncomePreview);
+
     filterTypeEl.addEventListener('change', render);
     cancelEditBtn.addEventListener('click', resetEditMode);
 
@@ -1871,7 +2163,7 @@
     });
 
     modalAddBtn.addEventListener('click', () => {
-      if (selectedModalDate) dateInput.value = selectedModalDate;
+      if (selectedModalDate) setSelectedDateIso(selectedModalDate);
       closeDayModal();
       formSectionEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
@@ -1879,69 +2171,117 @@
     transactionForm.addEventListener('submit', (e) => {
       e.preventDefault();
       formError.classList.add('hidden');
-
-      let amount = 0;
-      let grossAmount = null;
-      let hospCutPct = null;
-      let whtAmount = 0;
+      syncDateInput();
+      const dateStr = dateInput.value;
+      const noteStr = noteInput.value.trim();
 
       if (currentType === 'income') {
-        whtAmount = Math.max(0, parseFloat(whtInput.value) || 0);
-        if (is406Selected()) {
-          grossAmount = parseFloat(gross406Input.value);
-          hospCutPct = Math.min(100, Math.max(0, parseFloat(hospCutInput.value) || 0));
-          if (isNaN(grossAmount) || grossAmount <= 0) {
-            formError.textContent = 'กรุณากรอกเงินได้ก่อนหัก 40(6) ที่มากกว่า 0';
-            formError.classList.remove('hidden');
-            return;
-          }
-          const afterHosp = grossAmount * (1 - hospCutPct / 100);
-          if (whtAmount > afterHosp) {
-            formError.textContent = 'ภาษีหัก ณ ที่จ่ายต้องไม่เกินเงินได้หลังหักเข้ารพ.';
-            formError.classList.remove('hidden');
-            return;
-          }
-          amount = afterHosp - whtAmount;
-        } else {
-          grossAmount = parseFloat(amountInput.value);
-          if (isNaN(grossAmount) || grossAmount <= 0) {
-            formError.textContent = 'กรุณากรอกเงินได้ก่อนหักภาษีที่มากกว่า 0';
-            formError.classList.remove('hidden');
-            return;
-          }
-          if (whtAmount > grossAmount) {
-            formError.textContent = 'ภาษีหัก ณ ที่จ่ายต้องไม่เกินเงินได้';
-            formError.classList.remove('hidden');
-            return;
-          }
-          amount = grossAmount - whtAmount;
+        const inc402 = Math.max(0, parseFloat(income402Input.value) || 0);
+        const gross406 = Math.max(0, parseFloat(gross406Input.value) || 0);
+        const after406 = Math.max(0, parseFloat(afterHosp406Input.value) || 0);
+        const cutPct = Math.min(99.9, Math.max(0, parseFloat(hospCutInput.value) || 0));
+        const whtTotal = Math.max(0, parseFloat(whtInput.value) || 0);
+
+        if (inc402 <= 0 && gross406 <= 0) {
+          formError.textContent = 'กรุณากรอกเงินได้ 40(2) หรือ 40(6) อย่างน้อย 1 ช่อง';
+          formError.classList.remove('hidden');
+          return;
         }
+        if (whtTotal > inc402 + after406) {
+          formError.textContent = 'ภาษีหัก ณ ที่จ่ายรวมต้องไม่เกินเงินได้ทั้งหมด';
+          formError.classList.remove('hidden');
+          return;
+        }
+
+        // แบ่ง WHT ตามสัดส่วนหรือหักจากก้อนที่กรอก (ไม่ให้ซ้ำซ้อน)
+        const baseId = editingId ?? Date.now();
+        const newItems = [];
+
+        if (inc402 > 0 && gross406 > 0) {
+          const whtFor402 = Math.min(inc402, whtTotal);
+          const whtFor406 = Math.max(0, whtTotal - whtFor402);
+          newItems.push({
+            id: baseId,
+            type: 'income',
+            category: STATIC_CATEGORIES.income[0],
+            subtopic: '',
+            amount: round2(inc402 - whtFor402),
+            grossAmount: inc402,
+            hospCutPct: null,
+            whtAmount: whtFor402,
+            date: dateStr,
+            note: noteStr
+          });
+          newItems.push({
+            id: baseId + 1,
+            type: 'income',
+            category: STATIC_CATEGORIES.income[1],
+            subtopic: '',
+            amount: round2(after406 - whtFor406),
+            grossAmount: gross406,
+            hospCutPct: cutPct,
+            whtAmount: whtFor406,
+            date: dateStr,
+            note: noteStr
+          });
+        } else if (inc402 > 0) {
+          newItems.push({
+            id: baseId,
+            type: 'income',
+            category: STATIC_CATEGORIES.income[0],
+            subtopic: '',
+            amount: round2(inc402 - whtTotal),
+            grossAmount: inc402,
+            hospCutPct: null,
+            whtAmount: whtTotal,
+            date: dateStr,
+            note: noteStr
+          });
+        } else {
+          newItems.push({
+            id: baseId,
+            type: 'income',
+            category: STATIC_CATEGORIES.income[1],
+            subtopic: '',
+            amount: round2(after406 - whtTotal),
+            grossAmount: gross406,
+            hospCutPct: cutPct,
+            whtAmount: whtTotal,
+            date: dateStr,
+            note: noteStr
+          });
+        }
+
+        if (editingId !== null) {
+          transactions = transactions.filter(t => t.id !== editingId);
+        }
+        transactions.push(...newItems);
       } else {
-        amount = parseFloat(amountInput.value);
+        const amount = parseFloat(amountInput.value);
         if (isNaN(amount) || amount <= 0) {
           formError.textContent = 'กรุณากรอกจำนวนเงินที่มากกว่า 0';
           formError.classList.remove('hidden');
           return;
         }
-      }
 
-      const payload = {
-        id: editingId ?? Date.now(),
-        type: currentType,
-        category: categoryInput.value,
-        subtopic: currentType === 'expense' ? subtopicInput.value : '',
-        amount: amount,
-        grossAmount: grossAmount,
-        hospCutPct: hospCutPct,
-        whtAmount: whtAmount,
-        date: dateInput.value,
-        note: noteInput.value.trim()
-      };
+        const payload = {
+          id: editingId ?? Date.now(),
+          type: currentType,
+          category: categoryInput.value,
+          subtopic: currentType === 'expense' ? subtopicInput.value : '',
+          amount: amount,
+          grossAmount: null,
+          hospCutPct: null,
+          whtAmount: 0,
+          date: dateStr,
+          note: noteStr
+        };
 
-      if (editingId !== null) {
-        transactions = transactions.map(t => (t.id === editingId ? payload : t));
-      } else {
-        transactions.push(payload);
+        if (editingId !== null) {
+          transactions = transactions.map(t => (t.id === editingId ? payload : t));
+        } else {
+          transactions.push(payload);
+        }
       }
 
       saveJson(STORAGE_KEY, transactions);
@@ -1978,26 +2318,7 @@
       render();
     });
 
-    sampleBtn.addEventListener('click', () => {
-      const today = new Date().toISOString().split('T')[0];
-      const prefix = `${viewYear}-${String(viewMonth + 1).padStart(2, '0')}-`;
-      transactions = [
-        { id: 1, type: 'income', category: 'รายได้ 40(2) - ค่าเวร / รับทำงานให้', subtopic: '', amount: 225000, grossAmount: 250000, whtAmount: 25000, date: prefix + '01', note: 'รายได้ประจำเดือน (หัก ณ ที่จ่าย 25,000)' },
-        { id: 2, type: 'income', category: 'รายได้ 40(6) - ประกอบโรคศิลปะ', subtopic: '', amount: 72000, grossAmount: 100000, hospCutPct: 20, whtAmount: 8000, date: prefix + '05', note: 'คลินิกพิเศษ (หัก รพ. 20%, ณ ที่จ่าย 8,000)' },
-        { id: 3, type: 'deduction', category: 'กองทุนรวม (RMF / ThaiESG)', subtopic: '', amount: 15000, date: prefix + '10', note: 'ซื้อกองทุนลดหย่อนภาษี' },
-        { id: 4, type: 'deduction', category: 'ประกันชีวิต', subtopic: '', amount: 25000, date: prefix + '12', note: 'เบี้ยประกันชีวิตประจำปี' },
-        { id: 5, type: 'expense', category: 'ช้อปปิ้ง', subtopic: 'Tech', amount: 4500, date: today, note: 'หูฟังไร้สาย' },
-        { id: 6, type: 'expense', category: 'ช้อปปิ้ง', subtopic: 'Skincare', amount: 1850, date: today, note: 'ครีมกันแดด + เซรั่ม' },
-        { id: 7, type: 'expense', category: 'ช้อปปิ้ง', subtopic: 'Clothes', amount: 2200, date: prefix + '03', note: '' },
-        { id: 8, type: 'expense', category: 'อาหารและเครื่องดื่ม', subtopic: 'กาแฟ / เครื่องดื่ม', amount: 145, date: today, note: 'มัทฉะลาเต้' },
-        { id: 9, type: 'expense', category: 'บิล / ค่าเช่า', subtopic: '', amount: 6500, date: prefix + '02', note: 'ค่าเช่าห้องและน้ำไฟ' }
-      ];
-      chartDrillCategory = null;
-      chartDrillSubtopic = null;
-      saveJson(STORAGE_KEY, transactions);
-      render();
-    });
-
+    // Theme & Init
     function applyTheme(theme) {
       const isDark = theme === 'dark';
       document.body.classList.toggle('dark', isDark);
@@ -2012,13 +2333,13 @@
     });
 
     try {
-      const savedTheme = localStorage.getItem(THEME_STORAGE_KEY) || 'light';
-      applyTheme(savedTheme);
+      applyTheme(localStorage.getItem(THEME_STORAGE_KEY) || 'light');
     } catch (e) {
       applyTheme('light');
     }
 
-    dateInput.value = new Date().toISOString().split('T')[0];
+    initDateSelectors();
+    setSelectedDateIso(new Date().toISOString().split('T')[0]);
     setTransactionType('expense');
     render();
 
@@ -2028,7 +2349,6 @@
         let savedTx = await idbGet(STORAGE_KEY);
         let savedTree = await idbGet(CAT_STORAGE_KEY);
 
-        // ย้ายข้อมูลเก่าจาก localStorage เข้า IndexedDB อัตโนมัติ (ถ้ามี)
         if (savedTx === null) {
           const legacyTx = loadJson(STORAGE_KEY, null);
           if (Array.isArray(legacyTx) && legacyTx.length > 0) {
@@ -2049,7 +2369,6 @@
         setTransactionType(currentType);
         render();
       } catch (e) {
-        // Fallback กรณีเปิดในสภาพแวดล้อมที่ปิด IndexedDB
         transactions = loadJson(STORAGE_KEY, []);
         expenseTree = loadJson(CAT_STORAGE_KEY, DEFAULT_EXPENSE_TREE);
         setTransactionType(currentType);
