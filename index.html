@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
   <title>MoneyMob</title>
   <meta name="theme-color" content="#000000" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -672,10 +673,14 @@
 </head>
 <body>
   <div class="container">
-    <!-- Header -->
-    <header class="header">
-      <h1>MoneyMob</h1>
-      <div class="header-actions">
+    <!-- Brand Header Card (Centered & Separate from Dashboard) -->
+    <header class="card" style="text-align:center; padding:18px 16px; margin-bottom:14px;">
+      <div style="display:inline-flex; align-items:center; justify-content:center; gap:10px;">
+        <h1 style="margin:0;">MoneyMob</h1>
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAIAAABt+uBvAAAibUlEQVR42r19eZgcZbX3Oe9b1Xv3TPesmSyTZBKyJ0QMS2QTEEVQRL1wWS4uuIBe+ETB3YuIKIp8V8UFLm4gED8UMbLIjiAxmAAhCQnZk9kyS0/PTO/Vtbzn+6OWru6uniUJt588eTI9VW9VnTrvWX6/c05wxYoVUP+DCABAVPsLQED3FwQEBIhI9tGICEBQeZjXxzrePA8RAMwTqXwxQADh+vdUPmSv4yzifE8AzHVM7VnljzT5daj+1Su/QQSqFeTkoinLFND+0Xo0BCBEcD0nTWHZihuw79S544klUr3ypAJyv4SqhcmtROabd/6isgpgXbFThQZZeln+Dm3xlR/D1sqpKCa6HsC81VoZTS5oaTL1ofpCQ88bsk8hsp5nIu1xtqS9s8p7k8g5nYimrjKe94vT1DsAEOZ2ZkdyQaqvGBXyQqJaEZMpPESsER9VWD/E2h+IiAjI4+I0tfumaUgVcEo2yEN3yha6ZhN5apypAeXfkPPwZfFZhkfYalNjF6zdVRaPeQZWWF+cyqab8qMC2MZ8ysdTpaUoS4XMt1tX4Sp/Rfb7RDTNqGWKAbDGMLlPJLTkV2vgrBdO9mc6ynIUNsjTVhMQVt7TFFQcK39wHo/Kxgc9j691MVjvRblfJLnFPm31KX/YhBuw3tZBcjSjvmQQrTDKw9iUT6NKlzYVa0r1DA8RVdkZmugO6Sg0qDaesUNGst9/1cZBLMusZlu6xUtOKGB6CieurB9r1QkXHPeP5Zus3eZYV9x4DLaYtePLgZxLF6pvBT0dFiK4zq4JrEyBe4dq6BUE17wG9L5hM2pFwKO0QayObGkKobR3xFSOz4DqbF1m/5uZ2w+n9hRUbbip3omIaG7xozfSzGNpRDNKseTkFbDYeRN6SsByyIQE6BxVeTDWtXaTJIZVCx4DEUxBQBUScIJWgXUTDawWqGOVrQdGS8heUd9RhcSuBeltEAdi9VuXwM6cXMaC3O8WvVy969nNdBBr0lac6iPTkR1GdXcQHnkMVBuxSNZl0NnS9b3JlGxRtQWb5I7p6LVpsjXxqGJGVqsyRxehH1spHIsV6Oht0LE2dfVyjqnbYtsMw7HKGN72VMMOLnBqrwynIAasG8xAOZZ0h1FH88KO2Euw6bxZnJriTHKg6ffIDhFrj7bDDESs8pNHrJNHfr7kki4d5Xab1n0gQ8c/IAIIK2ky4y8L3nYkaapSVV6FnilRbcZzVMonmbeAFsoyfenUi5SwJvx1YTdY+VclxmSjIUREhIwxM+QhUZ130oTR9jEKjCTzEQkQjmyj0gR+D92SckgOE0ytkoXnpbGsQFBFpBD9LxlvyUqCq1GEo8SAHTimDOU7WHUVnGhKx7E4lu6Y+4mo2kqjCSEhTQS0vA1erOJdu/Esz3TU+217pN0uMIBq3Qrn3NQKIQwhDCEECUJExpkkSYjMPEsIEkIIIdyZGB6jAOtI3Tx6eUoP8IC88yyyba2zmigjy4wzBNR1LZfNZ7LZdDpTLBZqb4FLcjgcikYisVjU7/dziZNwo7rO7ZRZoeluO0/8qPqYFStWHGUmyRhSpXOxsrMyxGZ9wyVOQuRz+ZFUKpVKmYe3NDceN3dW5+z2eGPYJ8uGIdKZfO/AcE/f8GByLJe3ZNfS0tLW1hoIBHTdcJuAMstE0xINVUHGdTXoyIRjqXk1veHxnfkD44iM5bLZ3r6+Qr4AAKecsOx9Z7/z5NWLFs5tTcTDflliLo+o6UZO0cfSpQM9Q5u37HzsuVdffWNXMpmcM2d2U1MTAxQmJFYmu6uhPW9Xa0E46MqraGK/fIQaZNpUsrTUUm53iu82+VySlKLS3983Pp4Oh0JXfPjsSz+0dtXSzkgoqJa0QrGgGgYIqlqfSVyWmN8nyzIvKPTMyztv/e8Htu7cFwwG582bFwqFdF13bRMyH1wQeSSrUOYpvSIDUY45asW1cuWKI/BZNqCGbv2uuryJe3IujY2NHjhwEACu/Oh7vvjZixZ3tZeUQqGoCAGIiIx5ZsmEQACCiARJyKKxSD5f+slv/vb9n60jgIULuiLRqDCE+9KW/ljYvaXKrqCigih3sB2a0H3jypUroYZon1LQbIfBtdIxiSlE4JwPDg4cPjzQObvjp9/57PtOXVpQinlF5ciQWc5f1EEGCZ0AAYBINwzGMZGIP/vy7v/4z9vS2dySJUtk2UckKv2su6gDEUmQ7TSqom2q9c/kuE6yl+FtbW0wfXC7QllMS8BcVpkIERlj/X19g0NDZ61d/ed7vrZ6yczRsYxBgnGOiIQWM40u7+jgVehIzb4Q4wwQ09n88UtmL1kw76FHXywWiy3NTYYQ6Ao7qQzFmrEVA1ETqdfsP3sFJ2yzdgiiLaCjybmQlT09AZEtnd7enuTIyEfPP+P3d14X9EEmW5AkDnbi4Nj5infr0psyZE3lzJozls7mVi+fPzxa2LBpWzgSDgQCppG2mGhEd1JJRICEHnS2B9GC1l1VYOfTL17woFlceRcB55wx7OvtGRlJXXz+Gb+543OaViqUNEniFbg+ASASQ6rN9CvI/jKUhwIYgcylbDZ7/acujEUifX39ROCqjLH5DMZc8fpEkKJttVwoVOXGO3INQttQO48jADhjQoju7u7U6NilH3r3//zwMyWlKAzgjAm07JyLPKVpURPOdtA0vb2tcWRc2bBpGwA1NDaW7aC9lVxxP9UnyKjyNWM1H+EIyPQ4k9xqBacAWOMaGWOGYRw6dDCdzlz9sQt+dssni8WiMIAxKyxj1QzhERI3yFhJVU47adnWHX3bdu6RJSkcidqwiAd0VwmSUxlkJydirFvuxexaiCnkNeSFKRA4dR2GMA4ePJDJZG+85uL/+60rc9k8CWAMy9blGCHFCCAEyCju/ekXly/u6unpLRbyjLEyouSgbhWBmVmCYnpFZ3NhZbBE9RFFmiToRvfHxgCISAiriqH7UHc2m/vmFy7/7g3/lh7POGkaQbmKgOozAULQxNITggxhOXWOTFG1aJB+evNVsiT39fXbAQEIIYgEOJU1FZQEeqWZ5h8kwkrgACtskBf/WQcorlwbESVJOny4P5Uave6qi773lUtGUuOMcUS3J7JqFggrBUSOO4NQ0GcYTikrCBKEIAiYXZEXCvqCAZ+q6ubKjLFCobR4QcdAMr/x1TejkYg/ELCSflM65RDJZfomrdOpjCqZg8QQTQMzLefBCJzzfD43NDT87pNX3XrjR5OpccZY9Uo2ZcnICgKFWcPj+Bpkb+49LMjBTCkSDQcDwWgkaIJmfr+8Y2//31/Z7fNJjk1gEssr6meuOM/vkweHhhx4oTKZLReQTCWjtRXK2pJs6vRXRTGqGYQxZsqip6c3Eg7d8e1PCUOAl6CFEFSbUCMAgGGIhljoL09tXnvhl9et/2esIVzS9XAo+JNfPXHWJTd9/bZ1ss9nCCHLvs9+9X8u+PjNo+MFWeJmVR9HVlLU+bMaF3XNzmSzjCHnrAy6gQdENR0uBIhAss36FIJpi31lFoyNCECc80KhUCgUPnnZ+csXdQwnR2VJqk4XiCKRQKmk67qwAgMCQhCInAARVVWfN6f1zFNWHtc1Q1E1ZAic9fSPvL59z5yOZsZRCDIM7dpPvHfvoVQsEtQNA12cGWcUDvnBVV5CrqJf9Mjbbb8/BaFJUDcKr6NERGDLiIA44NjYGAD82/vWqEqJMVatJkQyYxu37J8/u7UxEjQMURUGMoaFYumElfOefei7QPpwapwIiMR1V53/2z88dc0n3h8MyKomq6px8fmnBEOBdDrn1gvOWaGEhwdHJUkG19uu8uyV+wTBhmsm3XTTiaTJTk3JjezR6Fi6o7Vl+eJOpaRW2R7SRTjo37a779xL/+vPT7wSiQZ1YbhWsx7UIAoG/Dffse6L374vEY+3NEaQ2Lr1GzTD2LB5T3KsUChql13300/eeJeu6bpezk6FQaGAf9tb3T2Hh5ubE6aVIUEkqC40im6lspM+PBbMqleaCiSopCizFs2NRkNKIYdm7mLvQCFEIBj80+OvAMDKpXNUTWMVrs1VyymM1pb4LT9e9/dXtq1YNP+5TVsH+5Nr5877zh333X3fY4WiUiiqv//JlwxDuK9vpr6//sNTRNTc3CxIVADnWI2geXshnAjgPpJCcqu2qhxeUoWuWjAaEKDkl5LD6T89tmHFigUnnbCkkFVYdfZHAMAZy2SLH//oGU+v+66uiwceefaclll/uvzSX3/wg+s/9rHMSLpr7qwdL9x1wTnH5wuKtYuJhCFi0dCOPQPrn9rY0BCLRKKcccaYSZw4rtmueD1C1nO6AqIyIGWvK8nycCpdKql2NwuZC6uG1hSP3fm7J4ZTo185/eSozkRABgQQ5EZo0U5TxrPZc05bfvcPPg+IDaHAzIaGoXzu6d27i2R894ZL589uyGRyjo0jIuQoSYFv/ejBkqrm88Vdu3YPDQ1pqirJsimm6mvgJJG8p4ymnay6zbBJ3aiqOjA0fO4ZJ3XNa80XFcaZANJJzGhve/rvOz7/9Z+tXjDnxycswx29IEt6PCT8MiChbSaIWRAFZ2wsk5s7u6WlueW7D67/9abNv9/yxr8GBm7+0pWXXnjK6FhGliS79JiIYTAS/Nr371/3yPOJRGNLPJbN5kdSqeFkkiGGwyEnFy4H/+SdGHh9WYMoTolURoeWQidWZAwVRdm58621a1b89XfflLlRLGnBgByUfY88vfUT1//I75effPCWZWGJPbM1MJhTOxLq0tnqnLgRDRBDIgJBKAQKMGFpgRCNBvccGPrna7uFoZ/6zmULu9pz2RxDZsEjnAHjYZUOPvXqqq/++D1nnHDXbZ/z+XyZTGbLjp57Hnj6xY1botHovHnzTODFDLW8Y10HoyOqeW47EPYUEGOMSFSTOSY45gDAtv3hnA8ODvb3959z2po7vn1VUyLa0zf88988+sAjz89obX7wl19ds2ruWD7r0ymwLxl467A8PE4y09vj6qy41tZoxALCLwNnxNAMCwRRKOAP+H2IUFSUfEnnjCERaoIVS3wsJx3OBA8Oa6PZpxP+lReemIgElJImcR4KBQXKN/9o3e2/fCiRSCxYuGBsdIwMijc3EoGu63YQS+BUHtYUtFezpJ4C8qjKcQVLJspuwtgmGMA5P3y4f3BwyOfztbckevoHAeCSC07/zg2XdnTE09k8RwYMUJZBFfLgmP/goNw3KmdVEoJ8soj4jKhfxCJGyEdBGWRZoNVgyIXgioaFEmYVllbkdB7zRcPH1fnt+vJ58ux4vljUBTEEASCEAITW5vinb/jVvX/8W8eMGQW92NjUkOoda4jFmloS/mBAGIauG2VEXziQZUUiMomAJrbyzjYVgpzOMS5JuVxuYGAgk8msWrrwzluueceKWUqpqJQ0zjla2TwhIsgcEJlmSOMKT6b5aFYazbC8ikWNabq548oAFSIBEgPh9+vxsGiOiZaY1hrVGoNEIFSNAVqIiun4hfD7fckx9cTzrlUM/eO3XpKYn+jbOrTjxV0923qFRk0tiYbGmK4btSbZzL+qEMhpNLNUycph3E15GYaRSMQzmUwmk7n5+ktOO3F+30BS4lxi3D6OzDQJVN3MWdREEFrCAIQEoBlM1dH6I1AYZCKnnOsykk8Sfon8MnGOCKjpqOpkewyBVg5sRgyqUprZGl25dMGmt3ZHZwSJjK61s2ed0C5Gafs/d+98cWdPd++czjmGYdTuGBPdBpeMpEq7Q5Nz1VjuOnLVOhDnPJvNDgwMnLZm5Zlrl/QPJn2SZCUTTrBUBSjoBmiGE/UbARmCPovwcMqoyOQCBQhCXUdNtzWFCAAZAQIYoBFxG0MQAJyD38cNHY7rXMBCWFTUolTa2bf7A9eelR/Kbnlqu+yT9YLuqiep3CcuCyNVkllT7NvDij1n9rcQdXd3y1y+6YbLkaMTEE7UHlrZLICGKDdI1VJ5JsTDgAzBEBsaQhLnJU3oAjiAz4f5XKGkGoIoGgn2DYy/+sae+atm5zHPctwf8CtYnDGj/R+/+9e+bQflRv/QwFCiOW4Yoqryu7YQRQLPkqQaF+8wiyaGg4iCBNr5nsTlsVQqm819+rLzTjuxK5kclyUOTt/nJKgCEQBD73iu+mBBkXBAM/CxF7b97e+v7d3XX1KNUMi/ZtWCz1353jkdCUFiPKNc+6170vl8cCj9+IMvnH/ZWYbQRrPj6T35v/7iyY5FHWMj/bLBmrAJQJjBSjUnDFOKgzzskMuRMXcLEAmxc+fOlnjsH+u/Hwv5DF04cAROBt/5/D4iUVJUnIyDEkIEQ/7NWw5+/YcPbN66CwAAOZBlStoS8Q+89yTO+bMvvrG/t/+ar31i7oLZv/rR/SzG3nPVaYUB9Tc3PZiY0bjszCW5TL5nQ1/Xoi61pLqpCmHjuW5dkaaTZGAV724m9pyx/sEBTdO+9cXLO1rjo6m0mwKbGJHy++VP3fCLWR0tt37l38fTeYkxqGDTK67PGOo6XPONu/Yd6p/bOaeltXXo8PB4ZmztRWtisyLP37/hV+ueBIBwayTRnPD7fGd+8OSzP/Kuv9737P0/enhoYHjJ2oWNLY3Ns+O5nXkHMCwzYuRd2zd1AWHNqAUkEowxVVWHhoZPXr30sg+9a3wsI3E+FRGb+abMWf/A6J+e2HD5h89a2NlcLBaxzkYzSETDwc1bu/d397e1tbW1zzhw4MC81bMuveKDImi0d7S++6LTRw6P+phchEL/geHH1j377OMvXXTl+/fuODBvwWwpijO6WlN945F42CdJCEwIp1gSXaVZ1cZlWngQVcIDBACM8aGhIQD42rUfkZld/DwJZFsRd3z7S5cDwO13/SXglwQJr+4rK/3yy+yhx14mgtbWFkVRUqmUz+cL+P2IODQ8ksnlOua2tc9tbm1qnrt0xlW3XhpsCN1y3R2zF8xc9I75Y8NpoRrR5vDAnqHu7X3BcEAYJrzPKuPDaWXzXkyWu9QSEVW1lEwmT3nH0jPXLktn85yzSemCcqLMWDpXPPXkRe8/66Q/PvrCv7buD4eDteC1eWmfLA0kM39+YoPP5w8GgwAQa4wVhHLfrX9+7q4Nw7vHCqVcz+Geza+/3jPS3bvj8H1ffihTSM+Y337m+9b6/T5kDGWezxQ2r39DVuSWthYhBGNIrlzMs1eaTWyU3R9mFSmwMtAhSZnMOAB88rL3+CT0fLbJGBY0DO2Gqz9ERHf+5smALwjkkVgaQkQiwZdf2z+cGm9tbRaCOOeSLDW0Ni44ZX6wPbzxkVef/ulLB17tZiBv/n9vPnnP3xPHNZ5yxUksiKnB0YamBkFiz6YDhzb2z5s9t62jnYiwqnKwDiw/QREnWt633lZBAIThZCreGD1z7Yp8XuFs2vAbZyybLZx0/PyzT33H+qc37u6+eE5bVCnpNdclRHz0qVcAIB6Pm7iqbuj+qDx6eFxibM7Kmcne8Rf/8K+ALxBI+BaduiA9Oq7li6FoaP+uQy8/v6kwXGia0zxjUYehG7quAwIJKg/BcEeJNAUbZPdk1gRHrhIMRNQ1tVgorFl1XEdzo6bpHtkNehfMOgQp2HMFrv7Y+ZqmPvz4hlDIJ1y/Navqgn65p2/4iRdejUSigUDQMAwmoa7o4ebQ6Veuic+MZ5K5ppkN7//S2cFEoGlGfLR3XBnXOGdcYj/88s9ff2H7kmVLYg1RTdPIKcGtzci92Hnm7a4QWWV2yhgzTb3JNZspnVIqAcCpJy6VWZ2ZFDWNk0QU8MuxaIiAdMMwEaV8Xjl1zaK2lqZ1j7yUL2gSZ+4pBkKIcCj02PNbM9l8c3Mc0eL7ZS5vfWxb99b+UrFEAIah5VL5YrqQ7B4Djm2dzZv/vG3gzeHOzs5Fi48DIF3XfLIsy1K5pAbRZmLr7jPmaReIqEz1IRiGXlIUzrnErQ9jXJLkfL4IAO9YNr+kq1jZXeAZBxGR7JP29qReevWgzx+IxYKGEARMN4ymWOD9Z5+w92Df3gOjwWBAuC0RIgGZTufQoZ79+/drmm5oYs7cOYVe9fEfPNe7va9hVoQF5N0vHRgfyESag61dTTs27BrYPjy3c25jY0N3z9D2bbv37e/Zvn1vb1+SMxT2xzGwtTV6HpBrlYM1f/LJck9vf3d3t6IojJnbTui6XiwUkskkEF3/mQ83RvwuAKFclYuuSUmIYBgiHovedMcfb7zl7mdffrOjrWXF0i7N0IQwAj5uGPzhJ15es3rZCcs780WljO0yVEvq6mXzT1mzsljS39i+J5VKNTY0yLIv1hBrSiTGejP7Nh1QCqWZKzq0vBZJRDb/9XW/Gpq3cG4w4DvUmzx1qbj3V5dff83pl1/UuWvb3l2HCol41LClM4mVrMCknSjN7lXinBWKpdNOXL5q8ezNW3aOjo0lkyPDw8lkMplKpVRV9ft9V11xbjwaNISVZBJiFRVpleggMkRN149fNt8fCD3x3KYH//JCakw557SVIHSGTOKBX97/+IK5M95z+oqiorLKKgIisWxBxyUXnbZoXucTz786nh5PNDWZB8TisXgiUUwWD2w+qORL3W/0zmyd2T6rrVhU9+zpG0n2zZkVP275okw6M9A9sOFfh/tTpaZEo2EI8x2QU3Y6RV4Mmd0PjgiAnLHXt+787OXnfvqK923Zvvfw4GhJ1Xz+4PHL5j/5wmv3P/x0Op1ls5ug5B67hG6WDqlcKqHrRltz8LavXHL1x86/4dv33PX79cWS8stbPqXpmmooiGgIwTyCKQSE8WzeGM9c8ZHTD/Qlb7r9t9lsJp5IGIahazoANLc3t3a0KgVF6pA45/m8kjx86PZvveuVbYUnH3/tF7etVwwhNGMorYVD/nJ5nFXkTbbG20003uNxnIpsC88DQYJzNpQc/cJNdxUK+f9z9Qe+99XLfvyDz/zwv66MRcObtrxFRC9t3BXw+Q1D95A1WTgAuYrdNE0kR8ZbG/iDP/vCee8+6d6HnnrmlR2xjtZ1f9lARCeuXqjrBngF05wxWZJHR8cuuXBtNBIeGRk1uQoi4pxxhpqm+YM+nywBgVpS1VKxub0NGZ/RHFnc1TizLTB/dhQIhpNpRVGcc8tlMegxq8ojmzf3l9mrhQxzhdJ5p6/6jwtP6exs40zqGxz5x8Zt9/7xuU1v7OJcQoTO2R2vrL9d6HlRrya0lh9B1HUjHPb3DORXv/fzHz7vXVdfcf7Z//6145fPf+bBm3RdA3dxazUvw4hgzQU3Do6kV65Yruu6JPGh5NjIUCoUkoqqCEcinbPaFEXp7e5eOachGpZGshpyOm5Wo8zE4sVhGeibd+9fvLjLMIQZYbnHpJFFz2L9QNEG+4kIBYSC/l+ve/S5Fzc2NzWOjmUOdB/OFRQAaGlpmTlzZiaT3n/g4PfufOj2b1w2ODyKXMIJx2c5ExMkiReKpc6ZieOXLfjLk/986NEXG2LRu2+7zseZqgrmKWpEEuAPsH2HRoaSY9FolIg4w2Qq0xnPP/zrT8yYM7+Y2vmTHz//wDO9ixbOaZ85cyCfTavKQCqfLRjNTY2rF4ZCfvm5jUNAQghBRKYZcpCJWt8rTYBj2bwea2xofHNPL9AhAIzFYl1dHZFIROKSIUQi3pRqSP33PQ+3tTTe+JkPjIyOGgZ5ZWRWjXclxogojFDAr2ra2ncu/c6NVxw3vzmdyUmMObyie4AgIUPEhkjkzt/eW1LVuU1NJARjqCjFUhB3H8yNZ/YVkz3DKVUpFgzdiITDeiColNRoIhb0pWS9uHVH/jUNRnN6QyyGyAAMIuHgUJ6Nj/VoHxcwBsQZR7MmjoAhImNCCBP0RkTD0A8cOJDPF67/7CXf/M8PBX2UyRYNAs68EhVXzTki6QYsPvu6k1YufuqvP4RCOl8occaEbvZgEGfIuZkCIgAKEgaxu3//zBe/c1csFuvq6hJCSJI0Nj6upEcXz4wK1CT0944Ux1SYPWuWrutExBC5JBWKSjY9LjNDEDI5FI83CrPOBMEhr7yx1Xq8mDsqsromGTqFW66+bmAMDUP09HSPjY2vWrbgG9defO6ZqwIc8oViSdWrOV57TVXV2lvjT72444KP33TZh88597Tjd+7pGRvPjo5nM7lCNq8YhggH/dFwKBYNBAN+AioW1bf29W7ZsS8UCnV1dUmS5LRzjo6Noq74ZRACVPI1xOMMmRDCZgmRSxwRdV0whpyhrhtOCWFZQJatFFQegkj1IVd0qvrJDYai03iNZLfdWl8mh4d7+/oAYO1JK6+6+Jx3n7x0RmsjoFBLqqrphrAQcmTIOItFgsmUcuFV339t21vTym9bW1vb29skSRKCnG5YxpghSNN0LnGfzIVhkMXgM2COf64B3e0KNGdzkVVfNBVM2vZ5ExWYu5u/ibjENVUbTg4PDg4BQFO84YxTjj/n1JXHL5s7sz0eiwZ9nBGAqlNqPPvcP7b/4Od/Oth7OJ6Ih4KhUDAg+3xWHoOIFvZKVruqBc4xzjkimt7HjZOa0JdT3mV2/ZqW3qHIy4w5uSYPWnSYZYkEiappfhOB9uU6Xnerk7txCt193UAAnHFkqJZKmUxmODlSLFgNle2tTTNa49FwSBCNp3N9A8nxTA4AOjvnNDU3u5sHrL8FVTTwmqysPY2wpiTDVUMJE7WuOjJy2l2JBDKr11FY5eXTE5AAAGTcEQTUtIa5MACLejTLYgBA17VcLpdOZ7LZXKmkOBlyOBJuboo3NDRKkmQ2DrqraqquQq7WN3fznRvHcU3qrFevKkxMokwgiYrTq6YvehCHnkSLFbkIUUVpVNlps8PG0XYnUWacx+PxeDxB1jYhOwhFIUgYQtd1U7KONXHaBW3dKBfLW/1fNVKwzYeoJEiptmzeuf3yVdDNmFItMj35FDwibxtUVfxnYnRUfhJAZECgabpZs2BqtUCrzVIIgRUDXdHRPnKGD5BrXmPNNgQX3ViVbFY+MLqL3ysmOZivqhrkrSAe2MRVra6y84lgfbsoz017YMVcPKoiuMkGYVy92eju+XIRcCAQCcAAL+Ux3XL9bme3XtQeRrWURtXkYWlirrBiPCkiuiZMVMnIaTd2a4VtULGq9ZgILEahcgSqVfxJ7pdIdlqGtWFcBThb9hs0ETnj+tpt0anOyJgpE4fk8hJuyaHjEcp2ipxZqmVmziKhTMcB5dofci9vaTtVcAP1e7XIczxn9aiPylnpVrli7bYgb/JuOhOoBFGdzNY1gQid7WZ3/VdbEEebTbMkiDyJRYLqzqAaoeDEVXHlCI6qyjSrFHGiqpZpF5JPlNlWVrNMDGZOUGxD1SJzvD5NqD9YUxONVfUzTpVUdUsgvM0CqsJJ7G7Nihb26cgaJxiFWsa4a4fTUM30XbuW0rE2Qoiq1SduamHwNnwc12eFNROOv0Yku2KzviWYyH+4ygtd52JdunR6M2LeFgF5uVusrzLoHsI+3X1dNQvM7ULr34zzGsSkL4NN7zGPQDZYDsrrr3k00zI9bFNVfFjbD29H7GxSjZKmtXOOSHU8/j+SquzXiaSnKysvlSMs9/JipcmnmtYBgslGNb7NW4xqbUKZ3a8Idypc1hEqNaJZFwteu8ycJkO11uh/z4vVpoj1gF57jo0tI+t/FjmiGXxoa4EpBfO/lcCqaoS6cwMmtXrHXIOmOmaijGFYQwqPcExY5SB0tMeCOGOmyDUzhx3BLR9LDZq8CN1qvXMndASER31di/EmF7Nrt/ihK/+k+ra1ovjbDVczl/pR3U7Yo9p3UDk8p8I4HcNxkRXzNWi6kyhdvr9SJ/8/OVINsWJnq6wAAAAASUVORK5CYII=" alt="MoneyMob" width="38" height="38" style="border-radius:10px; object-fit:cover; display:block; color-scheme:light; filter:none !important; forced-color-adjust:none;" />
+      </div>
+      <p style="margin:4px 0 14px; font-size:13px; color:var(--muted);">ผู้ช่วยจัดการการเงินส่วนตัวของคุณ</p>
+      <div class="header-actions" style="justify-content:center;">
         <button id="themeToggleBtn" type="button" class="btn btn-sm">🌙 Dark Mode</button>
         <button id="exportBtn" type="button" class="btn btn-sm">สำรองข้อมูล (.json)</button>
         <button id="importBtn" type="button" class="btn btn-sm">กู้คืนข้อมูล</button>
@@ -695,7 +700,18 @@
 
     <!-- TAB 1: Tracker & Tax -->
     <div id="trackerTabPanel">
-      <!-- Summary Cards -->
+      <!-- Dashboard Period Selector + 4 Summary Cards -->
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
+        <span style="font-size:13px; font-weight:700; color:var(--text-strong);">ภาพรวมยอดเงิน</span>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+          <div class="pill-toggle">
+            <button id="dashMonthBtn" type="button" class="pill-btn active-rose" style="color:var(--indigo);">รายเดือน</button>
+            <button id="dashYearBtn" type="button" class="pill-btn">รายปี</button>
+          </div>
+          <select id="dashMonthSelect" aria-label="เลือกเดือนสรุป" class="select" style="width:auto; padding:5px 8px; font-size:12px;"></select>
+          <select id="dashYearSelect" aria-label="เลือกปีสรุป" class="select" style="width:auto; padding:5px 8px; font-size:12px;"></select>
+        </div>
+      </div>
       <section class="summary-grid" aria-label="สรุปยอดเงินจริง">
         <div class="summary-card">
           <p class="summary-label">รายรับเข้ากระเป๋าจริง</p>
@@ -715,14 +731,20 @@
         </div>
       </section>
 
-      <!-- Pie Chart Section -->
+      <!-- Pie Chart Section (Collapsible) -->
       <section class="card" aria-label="กราฟวงกลมสรุปสัดส่วน">
-        <div class="section-head">
-          <div>
-            <h2>กราฟวงกลมสรุปสัดส่วน (%)</h2>
-            <p id="chartSubtitle" class="sub-muted">กดที่ชิ้นส่วนกราฟหรือชื่อหมวดหมู่ เพื่อดู Subtopic หรือคอมเมนต์</p>
-          </div>
-          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+        <div class="section-head" style="margin-bottom:0;">
+          <button id="togglePieBtn" type="button" style="display:flex; align-items:center; justify-content:space-between; width:100%; background:none; border:none; padding:0; cursor:pointer; text-align:left; color:inherit;">
+            <div>
+              <h2>กราฟวงกลมสรุปสัดส่วน (%)</h2>
+              <p id="chartSubtitle" class="sub-muted">กดเพื่อเปิดดูกราฟสัดส่วนรายรับ-รายจ่าย</p>
+            </div>
+            <span id="togglePieIcon" class="btn btn-sm" style="flex-shrink:0;">แสดง ▾</span>
+          </button>
+        </div>
+
+        <div id="pieSectionBody" class="hidden" style="margin-top:14px;">
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:flex-end; margin-bottom:12px;">
             <div class="pill-toggle">
               <button id="chartExpenseBtn" type="button" class="pill-btn active-rose">รายจ่าย</button>
               <button id="chartIncomeBtn" type="button" class="pill-btn">รายรับ</button>
@@ -732,52 +754,58 @@
               <option value="all">ทั้งหมดทุกเดือน</option>
             </select>
           </div>
-        </div>
 
-        <div id="chartBreadcrumb" class="hidden" style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:14px; font-size:12px;"></div>
+          <div id="chartBreadcrumb" class="hidden" style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:14px; font-size:12px;"></div>
 
-        <div id="chartEmptyState" class="hidden" style="text-align:center; padding:36px 16px; border-radius:12px; background:var(--bg); border:1px dashed var(--border-input);">
-          <p style="margin:0; font-size:14px; color:var(--muted);">ยังไม่มีข้อมูลสำหรับแสดงกราฟในช่วงเวลานี้</p>
-        </div>
-
-        <div id="chartContentWrap" class="chart-wrap">
-          <div class="svg-box">
-            <svg id="summaryPieChart" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="กราฟวงกลมสัดส่วน"></svg>
+          <div id="chartEmptyState" class="hidden" style="text-align:center; padding:36px 16px; border-radius:12px; background:var(--bg); border:1px dashed var(--border-input);">
+            <p style="margin:0; font-size:14px; color:var(--muted);">ยังไม่มีข้อมูลสำหรับแสดงกราฟในช่วงเวลานี้</p>
           </div>
-          <div style="display:flex; flex-direction:column; gap:12px;">
-            <div id="chartLegendList" class="legend-list"></div>
-            <div id="chartCommentsWrap" class="hidden box-soft" style="max-height:220px; overflow-y:auto;">
-              <p id="chartCommentsTitle" style="margin:0 0 8px; font-size:12px; font-weight:700;"></p>
-              <div id="chartCommentsList" style="display:flex; flex-direction:column; gap:8px;"></div>
+
+          <div id="chartContentWrap" class="chart-wrap">
+            <div class="svg-box">
+              <svg id="summaryPieChart" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="กราฟวงกลมสัดส่วน"></svg>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:12px;">
+              <div id="chartLegendList" class="legend-list"></div>
+              <div id="chartCommentsWrap" class="hidden box-soft" style="max-height:220px; overflow-y:auto;">
+                <p id="chartCommentsTitle" style="margin:0 0 8px; font-size:12px; font-weight:700;"></p>
+                <div id="chartCommentsList" style="display:flex; flex-direction:column; gap:8px;"></div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Monthly Calendar -->
+      <!-- Monthly Calendar (Collapsible) -->
       <section class="card" aria-label="ปฏิทินรายเดือน">
-        <div class="section-head">
-          <div>
-            <h2 id="calendarTitle">ปฏิทินรายเดือน</h2>
-            <p class="sub-muted">กดที่วันใดก็ได้เพื่อดู เพิ่ม แก้ไข หรือลบรายการของวันนั้น</p>
-          </div>
-          <div style="display:flex; gap:6px;">
+        <div class="section-head" style="margin-bottom:0;">
+          <button id="toggleCalBtn" type="button" style="display:flex; align-items:center; justify-content:space-between; width:100%; background:none; border:none; padding:0; cursor:pointer; text-align:left; color:inherit;">
+            <div>
+              <h2 id="calendarTitle">ปฏิทินรายเดือน</h2>
+              <p class="sub-muted">กดเพื่อเปิดดูปฏิทินและจัดการรายการรายวัน</p>
+            </div>
+            <span id="toggleCalIcon" class="btn btn-sm" style="flex-shrink:0;">แสดง ▾</span>
+          </button>
+        </div>
+
+        <div id="calSectionBody" class="hidden" style="margin-top:14px;">
+          <div style="display:flex; justify-content:flex-end; gap:6px; margin-bottom:10px;">
             <button id="prevMonthBtn" type="button" class="btn btn-sm">&larr; ก่อนหน้า</button>
             <button id="todayMonthBtn" type="button" class="btn btn-sm btn-outline-indigo">เดือนนี้</button>
             <button id="nextMonthBtn" type="button" class="btn btn-sm">ถัดไป &rarr;</button>
           </div>
-        </div>
 
-        <div class="cal-weekdays">
-          <div class="text-rose">อา.</div>
-          <div>จ.</div>
-          <div>อ.</div>
-          <div>พ.</div>
-          <div>พฤ.</div>
-          <div>ศ.</div>
-          <div class="text-indigo">ส.</div>
+          <div class="cal-weekdays">
+            <div class="text-rose">อา.</div>
+            <div>จ.</div>
+            <div>อ.</div>
+            <div>พ.</div>
+            <div>พฤ.</div>
+            <div>ศ.</div>
+            <div class="text-indigo">ส.</div>
+          </div>
+          <div id="calendarGrid" class="cal-grid"></div>
         </div>
-        <div id="calendarGrid" class="cal-grid"></div>
       </section>
 
       <!-- Add / Edit Transaction Form -->
@@ -794,36 +822,37 @@
             <button type="button" id="typeDeductionBtn" class="seg-btn">ลดหย่อนภาษี</button>
           </div>
 
-          <!-- Standard Category & Amount (Expense & Deduction) -->
-          <div id="standardCategoryRow" class="grid-2">
-            <div>
-              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-                <label for="categoryInput" class="label" style="margin:0;">หมวดหมู่</label>
-                <button id="toggleAddCatBtn" type="button" class="btn-text-indigo">+ เพิ่มหมวดหมู่</button>
+          <!-- Combined Category + Subtopic on the same row, followed by Amount -->
+          <div id="standardCategoryRow" style="display:flex; flex-direction:column; gap:12px;">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; align-items:start;">
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px; gap:4px;">
+                  <label for="categoryInput" class="label" style="margin:0;">หมวดหมู่</label>
+                  <button id="toggleAddCatBtn" type="button" class="btn-text-indigo" style="padding:0; font-size:11px;">+ เพิ่มหมวด</button>
+                </div>
+                <select id="categoryInput" class="select"></select>
+                <div id="addCatBox" class="hidden" style="display:flex; gap:6px; margin-top:8px;">
+                  <input id="newCatInput" type="text" placeholder="ชื่อหมวดหมู่ใหม่..." class="input" style="padding:6px 10px; font-size:12px;" />
+                  <button id="confirmAddCatBtn" type="button" class="btn btn-sm btn-primary">เพิ่ม</button>
+                </div>
               </div>
-              <select id="categoryInput" class="select"></select>
-              <div id="addCatBox" class="hidden" style="display:flex; gap:6px; margin-top:8px;">
-                <input id="newCatInput" type="text" placeholder="ชื่อหมวดหมู่ใหม่..." class="input" style="padding:6px 10px; font-size:12px;" />
-                <button id="confirmAddCatBtn" type="button" class="btn btn-sm btn-primary">เพิ่ม</button>
+
+              <div id="subtopicWrap">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px; gap:4px;">
+                  <label for="subtopicInput" class="label" style="margin:0;">Subtopic</label>
+                  <button id="toggleAddSubBtn" type="button" class="btn-text-indigo" style="padding:0; font-size:11px;">+ เพิ่ม</button>
+                </div>
+                <select id="subtopicInput" class="select"></select>
+                <div id="addSubBox" class="hidden" style="display:flex; gap:6px; margin-top:8px;">
+                  <input id="newSubInput" type="text" placeholder="Subtopic ใหม่..." class="input" style="padding:6px 10px; font-size:12px;" />
+                  <button id="confirmAddSubBtn" type="button" class="btn btn-sm btn-primary">เพิ่ม</button>
+                </div>
               </div>
             </div>
 
             <div id="standardAmountWrap">
               <label id="amountLabel" for="amountInput" class="label">จำนวนเงิน (บาท)</label>
               <input id="amountInput" type="number" min="0" step="any" class="input" />
-            </div>
-          </div>
-
-          <!-- Subtopic Selector (Expense only) -->
-          <div id="subtopicWrap" class="box-soft">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-              <label for="subtopicInput" class="label-xs" style="margin:0;">หมวดหมู่ย่อย (Subtopic)</label>
-              <button id="toggleAddSubBtn" type="button" class="btn-text-indigo">+ เพิ่ม Subtopic</button>
-            </div>
-            <select id="subtopicInput" class="select"></select>
-            <div id="addSubBox" class="hidden" style="display:flex; gap:6px; margin-top:8px;">
-              <input id="newSubInput" type="text" class="input" style="padding:6px 10px; font-size:12px;" />
-              <button id="confirmAddSubBtn" type="button" class="btn btn-sm btn-primary">เพิ่ม</button>
             </div>
           </div>
 
@@ -979,7 +1008,6 @@
               <option value="income">เฉพาะรายรับ</option>
               <option value="deduction">เฉพาะลดหย่อนภาษี</option>
             </select>
-            <button id="clearAllBtn" type="button" class="hidden btn-text-danger">ล้างทั้งหมด</button>
           </div>
         </div>
 
@@ -1100,6 +1128,7 @@
     let expenseTree = JSON.parse(JSON.stringify(DEFAULT_EXPENSE_TREE));
     let dbInstance = null;
 
+    let dashMode = 'month'; // 'month' | 'year'
     let chartMode = 'expense';
     let chartDrillCategory = null;
     let chartDrillSubtopic = null;
@@ -1110,6 +1139,10 @@
     const trackerTabPanel = document.getElementById('trackerTabPanel');
     const assetsTabPanel = document.getElementById('assetsTabPanel');
 
+    const dashMonthBtn = document.getElementById('dashMonthBtn');
+    const dashYearBtn = document.getElementById('dashYearBtn');
+    const dashMonthSelect = document.getElementById('dashMonthSelect');
+    const dashYearSelect = document.getElementById('dashYearSelect');
     const totalIncomeEl = document.getElementById('totalIncome');
     const totalExpenseEl = document.getElementById('totalExpense');
     const totalDeductionEl = document.getElementById('totalDeduction');
@@ -1121,6 +1154,12 @@
     const toastMsgEl = document.getElementById('toastMsg');
     const themeToggleBtn = document.getElementById('themeToggleBtn');
 
+    const togglePieBtn = document.getElementById('togglePieBtn');
+    const togglePieIcon = document.getElementById('togglePieIcon');
+    const pieSectionBody = document.getElementById('pieSectionBody');
+    const toggleCalBtn = document.getElementById('toggleCalBtn');
+    const toggleCalIcon = document.getElementById('toggleCalIcon');
+    const calSectionBody = document.getElementById('calSectionBody');
     const chartExpenseBtn = document.getElementById('chartExpenseBtn');
     const chartIncomeBtn = document.getElementById('chartIncomeBtn');
     const chartScopeSelect = document.getElementById('chartScopeSelect');
@@ -1208,7 +1247,6 @@
     const transactionListEl = document.getElementById('transactionList');
     const itemCountEl = document.getElementById('itemCount');
     const filterTypeEl = document.getElementById('filterType');
-    const clearAllBtn = document.getElementById('clearAllBtn');
 
     const dayModal = document.getElementById('dayModal');
     const dayModalTitle = document.getElementById('dayModalTitle');
@@ -1894,10 +1932,39 @@
       updateNetIncomePreview();
     }
 
+    function initDashSelectors() {
+      dashMonthSelect.innerHTML = THAI_MONTHS
+        .map((m, idx) => `<option value="${idx + 1}">${m}</option>`)
+        .join('');
+      const currentY = new Date().getFullYear();
+      let yHtml = '';
+      for (let y = currentY - 5; y <= currentY + 5; y++) {
+        yHtml += `<option value="${y}">${y + 543}</option>`;
+      }
+      dashYearSelect.innerHTML = yHtml;
+      dashMonthSelect.value = String(now.getMonth() + 1);
+      dashYearSelect.value = String(currentY);
+    }
+
+    function updateDashControlsUi() {
+      const isMonth = dashMode === 'month';
+      dashMonthBtn.className = 'pill-btn' + (isMonth ? ' active-rose' : '');
+      dashMonthBtn.style.color = isMonth ? 'var(--indigo)' : '';
+      dashYearBtn.className = 'pill-btn' + (!isMonth ? ' active-rose' : '');
+      dashYearBtn.style.color = !isMonth ? 'var(--indigo)' : '';
+      dashMonthSelect.classList.toggle('hidden', !isMonth);
+    }
+
     function render() {
-      const income = transactions.filter(t => t.type === 'income').reduce((sum, t) => sum + t.amount, 0);
-      const expense = transactions.filter(t => t.type === 'expense').reduce((sum, t) => sum + t.amount, 0);
-      const deduction = transactions.filter(t => t.type === 'deduction').reduce((sum, t) => sum + t.amount, 0);
+      updateDashControlsUi();
+      const selYear = dashYearSelect.value || String(now.getFullYear());
+      const selMonth = String(dashMonthSelect.value || (now.getMonth() + 1)).padStart(2, '0');
+      const dashPrefix = dashMode === 'month' ? `${selYear}-${selMonth}` : selYear;
+      const dashItems = transactions.filter(t => t.date && t.date.startsWith(dashPrefix));
+
+      const income = dashItems.filter(t => t.type === 'income').reduce((sum, t) => sum + t.amount, 0);
+      const expense = dashItems.filter(t => t.type === 'expense').reduce((sum, t) => sum + t.amount, 0);
+      const deduction = dashItems.filter(t => t.type === 'deduction').reduce((sum, t) => sum + t.amount, 0);
       const net = income - expense - deduction;
 
       totalIncomeEl.textContent = formatBaht(income);
@@ -1916,7 +1983,6 @@
         .sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id);
 
       itemCountEl.textContent = `(${filtered.length} รายการ)`;
-      clearAllBtn.classList.toggle('hidden', transactions.length === 0);
 
       if (filtered.length === 0) {
         transactionListEl.innerHTML = `<div style="text-align:center; padding:28px 12px; border-radius:12px; background:var(--bg); border:1px dashed var(--border-input); font-size:13px; color:var(--muted);">ยังไม่มีรายการบันทึก ลองเพิ่มรายการด้านบนได้เลย</div>`;
@@ -2309,15 +2375,6 @@
     transactionListEl.addEventListener('click', handleListAction);
     dayModalList.addEventListener('click', handleListAction);
 
-    clearAllBtn.addEventListener('click', () => {
-      transactions = [];
-      chartDrillCategory = null;
-      chartDrillSubtopic = null;
-      resetEditMode();
-      saveJson(STORAGE_KEY, transactions);
-      render();
-    });
-
     // Theme & Init
     function applyTheme(theme) {
       const isDark = theme === 'dark';
@@ -2332,12 +2389,43 @@
       renderPieChart();
     });
 
+    // Collapsible Pie & Calendar Sections (default collapsed, saved in localStorage)
+    function setSectionOpen(section, isOpen) {
+      if (section === 'pie') {
+        pieSectionBody.classList.toggle('hidden', !isOpen);
+        togglePieIcon.textContent = isOpen ? 'ย่อ ▴' : 'แสดง ▾';
+      } else {
+        calSectionBody.classList.toggle('hidden', !isOpen);
+        toggleCalIcon.textContent = isOpen ? 'ย่อ ▴' : 'แสดง ▾';
+      }
+      try { localStorage.setItem('moneymob_open_' + section, isOpen ? '1' : '0'); } catch (e) {}
+    }
+
+    togglePieBtn.addEventListener('click', () => {
+      setSectionOpen('pie', pieSectionBody.classList.contains('hidden'));
+    });
+
+    toggleCalBtn.addEventListener('click', () => {
+      setSectionOpen('cal', calSectionBody.classList.contains('hidden'));
+    });
+
+    try {
+      setSectionOpen('pie', localStorage.getItem('moneymob_open_pie') === '1');
+      setSectionOpen('cal', localStorage.getItem('moneymob_open_cal') === '1');
+    } catch (e) {}
+
     try {
       applyTheme(localStorage.getItem(THEME_STORAGE_KEY) || 'light');
     } catch (e) {
       applyTheme('light');
     }
 
+    dashMonthBtn.addEventListener('click', () => { dashMode = 'month'; render(); });
+    dashYearBtn.addEventListener('click', () => { dashMode = 'year'; render(); });
+    dashMonthSelect.addEventListener('change', render);
+    dashYearSelect.addEventListener('change', render);
+
+    initDashSelectors();
     initDateSelectors();
     setSelectedDateIso(new Date().toISOString().split('T')[0]);
     setTransactionType('expense');
