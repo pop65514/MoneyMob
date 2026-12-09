@@ -1,4 +1,4 @@
-const CACHE_NAME = 'moneymob-cache-v8';
+const CACHE_NAME = 'moneymob-cache-v13';
 const ASSETS = [
   './',
   './index.html',
